@@ -236,6 +236,10 @@ public partial class App : Application
     {
         if (w.Content is not FrameworkElement content) return;
         var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)content.ActualWidth, (int)content.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+        // The window background is not part of its content: paint it first, or text over it comes out pale.
+        var back = new System.Windows.Media.DrawingVisual();
+        using (var dc = back.RenderOpen()) dc.DrawRectangle(w.Background, null, new Rect(0, 0, content.ActualWidth, content.ActualHeight));
+        bmp.Render(back);
         bmp.Render(content);
         var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
         png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));

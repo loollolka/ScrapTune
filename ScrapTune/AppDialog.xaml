@@ -5,7 +5,7 @@
         SizeToContent="Height" Width="460" ShowInTaskbar="False" Title="ScrapTune"
         FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
     <Border x:Name="Root" Margin="20" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1"
-            CornerRadius="18" Padding="26,24,26,22" RenderTransformOrigin="0.5,0.5">
+            CornerRadius="18" Padding="24,24,24,24" RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform>
             <ScaleTransform x:Name="Scale" ScaleX="1" ScaleY="1"/>
         </Border.RenderTransform>
@@ -17,19 +17,19 @@
                 <TextBlock x:Name="IconGlyph" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="{StaticResource Accent}"
                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" Margin="0,14,0,0"/>
+            <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" Margin="0,16,0,0"/>
             <TextBlock x:Name="BodyText" Foreground="{StaticResource Sub}" FontSize="13" LineHeight="19" Margin="0,8,0,0"/>
-            <ContentControl x:Name="Extra" Margin="0,14,0,0" Visibility="Collapsed" Focusable="False"/>
-            <TextBlock x:Name="ErrorText" Foreground="{StaticResource Bad}" FontSize="12" Margin="0,10,0,0" Visibility="Collapsed"/>
+            <ContentControl x:Name="Extra" Margin="0,16,0,0" Visibility="Collapsed" Focusable="False"/>
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource Bad}" FontSize="12" Margin="0,12,0,0" Visibility="Collapsed"/>
             <Grid Margin="0,20,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="10"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Button x:Name="CancelButton" Grid.Column="0" Margin="0" Padding="14,9" HorizontalContentAlignment="Center"
+                <Button x:Name="CancelButton" Grid.Column="0" Margin="0" Padding="16,8" HorizontalContentAlignment="Center"
                         IsCancel="True" Click="OnCancel"/>
-                <Button x:Name="OkButton" Grid.Column="2" Margin="0" Padding="14,9" HorizontalContentAlignment="Center"
+                <Button x:Name="OkButton" Grid.Column="2" Margin="0" Padding="16,8" HorizontalContentAlignment="Center"
                         Style="{StaticResource Primary}" IsDefault="True" Click="OnOk"/>
             </Grid>
         </StackPanel>

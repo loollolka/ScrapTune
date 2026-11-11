@@ -68,7 +68,7 @@ public partial class RustPlusView : UserControl, IRefreshable
     {
         foreach (var info in RustPlusService.Events)
         {
-            var row = new Grid { Margin = new Thickness(0, 3, 0, 3) };
+            var row = new Grid { Margin = new Thickness(0, 4, 0, 4) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(64) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(56) });

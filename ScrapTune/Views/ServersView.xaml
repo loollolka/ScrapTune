@@ -8,14 +8,14 @@
                     <Button DockPanel.Dock="Right" x:Name="SearchButton" Content="{l:T Ru='Найти', En='Find'}" Style="{StaticResource Primary}" Click="OnSearch" Margin="8,0,0,0" IsDefault="True"/>
                     <TextBox x:Name="Query" ToolTip="{l:T Ru='Часть названия сервера, например «rustafied» или «x2»', En='Part of the server name, for example “rustafied” or “x2”'}"/>
                 </DockPanel>
-                <WrapPanel Margin="0,10,0,0">
+                <WrapPanel Margin="0,12,0,0">
                     <RadioButton x:Name="RegionAll" Content="{l:T Ru='Все регионы', En='All regions'}" Style="{StaticResource Segment}" GroupName="region" IsChecked="True" Checked="OnFilter"/>
                     <RadioButton Content="EU" Style="{StaticResource Segment}" GroupName="region" Checked="OnFilter" Tag="EU"/>
                     <RadioButton Content="NA" Style="{StaticResource Segment}" GroupName="region" Checked="OnFilter" Tag="NA"/>
                     <RadioButton Content="RU" Style="{StaticResource Segment}" GroupName="region" Checked="OnFilter" Tag="RU"/>
                     <RadioButton Content="AS" Style="{StaticResource Segment}" GroupName="region" Checked="OnFilter" Tag="AS"/>
-                    <CheckBox x:Name="FavOnly" Content="{l:T Ru='Только избранные', En='Favorites only'}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="12,0,12,6" Checked="OnFilter" Unchecked="OnFilter"/>
-                    <CheckBox x:Name="FreshOnly" Content="{l:T Ru='Вайп за последние 24 ч', En='Wiped in the last 24 h'}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="0,0,0,6" Checked="OnFilter" Unchecked="OnFilter"/>
+                    <CheckBox x:Name="FavOnly" Content="{l:T Ru='Только избранные', En='Favorites only'}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="12,0,12,8" Checked="OnFilter" Unchecked="OnFilter"/>
+                    <CheckBox x:Name="FreshOnly" Content="{l:T Ru='Вайп за последние 24 ч', En='Wiped in the last 24 h'}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="0,0,0,8" Checked="OnFilter" Unchecked="OnFilter"/>
                 </WrapPanel>
                 <TextBlock x:Name="Status" Style="{StaticResource SubText}" Margin="0,4,0,0"
                            Text="{l:T Ru='Список серверов берётся из Steam. Звёздочка — в избранное: ScrapTune сообщит, когда сервер вайпнется.', En='The server list comes from Steam. The star adds to favorites: ScrapTune tells you when the server wipes.'}"/>
@@ -31,8 +31,8 @@
                                     Foreground="{StaticResource Accent}" Background="Transparent" BorderBrush="Transparent" Padding="6,4" Margin="0,0,8,0"
                                     ToolTip="{l:T Ru='Избранное: уведомить о вайпе', En='Favorite: notify about wipes'}"/>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button Content="{l:T Ru='Подключиться', En='Connect'}" Click="OnConnect" Tag="{Binding}" Margin="8,0,0,0" Padding="10,5"/>
-                                <Button Content="&#xE8C8;" FontFamily="{StaticResource Icons}" Click="OnCopy" Tag="{Binding}" Margin="6,0,0,0" Padding="8,5" ToolTip="{l:T Ru='Скопировать команду client.connect', En='Copy the client.connect command'}"/>
+                                <Button Content="{l:T Ru='Подключиться', En='Connect'}" Click="OnConnect" Tag="{Binding}" Margin="8,0,0,0" Padding="12,4"/>
+                                <Button Content="&#xE8C8;" FontFamily="{StaticResource Icons}" Click="OnCopy" Tag="{Binding}" Margin="8,0,0,0" Padding="8,4" ToolTip="{l:T Ru='Скопировать команду client.connect', En='Copy the client.connect command'}"/>
                             </StackPanel>
                             <StackPanel DockPanel.Dock="Right" Width="150" VerticalAlignment="Center" Margin="12,0,0,0">
                                 <TextBlock Text="{Binding Server.PlayersText}" HorizontalAlignment="Right" FontWeight="SemiBold"/>

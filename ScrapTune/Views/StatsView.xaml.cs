@@ -48,7 +48,7 @@ public partial class StatsView : UserControl
         foreach (var item in Settings.Current.StatsHistory.Take(10))
         {
             var parts = item.Split('|', 2);
-            var b = new Button { Content = parts.Length > 1 ? parts[1] : parts[0], Tag = parts[0], Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(10, 4, 10, 4) };
+            var b = new Button { Content = parts.Length > 1 ? parts[1] : parts[0], Tag = parts[0], Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(12, 4, 12, 4) };
             b.Click += (_, _) => Lookup((string)b.Tag);
             Recent.Children.Add(b);
         }
@@ -205,15 +205,15 @@ public partial class StatsView : UserControl
                 Width = 76, Height = 76, CornerRadius = new CornerRadius(14), HorizontalAlignment = HorizontalAlignment.Left,
                 Background = new ImageBrush(new BitmapImage(avatar)) { Stretch = Stretch.UniformToFill },
             });
-        profile.Children.Add(new TextBlock { Text = p.Name, FontSize = 17, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
+        profile.Children.Add(new TextBlock { Text = p.Name, FontSize = 17, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 12, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
         var id = new Button { Content = p.SteamId, Style = S("Link"), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = Loc.T("Скопировать SteamID", "Copy SteamID"), FontSize = 12 };
         id.Click += (_, _) => { Clipboard.SetText(p.SteamId); SearchState.Text = Loc.T("SteamID скопирован.", "SteamID copied."); };
         profile.Children.Add(id);
 
-        var open = new Button { Content = Loc.T("Профиль в Steam", "Steam profile"), Margin = new Thickness(0, 10, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center };
+        var open = new Button { Content = Loc.T("Профиль в Steam", "Steam profile"), Margin = new Thickness(0, 12, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center };
         open.Click += (_, _) => Shell.Open(p.ProfileUrl);
         profile.Children.Add(open);
-        var names = new Button { Content = Loc.T("История ников", "Name history"), Margin = new Thickness(0, 6, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center };
+        var names = new Button { Content = Loc.T("История ников", "Name history"), Margin = new Thickness(0, 8, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center };
         names.Click += (_, _) => ShowNames(p);
         profile.Children.Add(names);
 
@@ -221,7 +221,7 @@ public partial class StatsView : UserControl
         var track = new Button
         {
             Content = tracked ? Loc.T("В слежке", "Tracked") : Loc.T("Следить за игроком", "Track this player"), IsEnabled = !tracked, Style = S("Primary"),
-            Margin = new Thickness(0, 6, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(0, 8, 0, 0), HorizontalContentAlignment = HorizontalAlignment.Center,
             ToolTip = Loc.T("Слежка сообщает, когда игрок заходит в Rust и на сервер, и копит историю его сессий", "Tracking tells you when the player starts Rust or joins a server, and builds a history of their sessions"),
         };
         track.Click += (_, _) => StartTracking(p);
@@ -285,7 +285,7 @@ public partial class StatsView : UserControl
 
         var radar = new StackPanel();
         radar.Children.Add(StatsCharts.Radar(axes));
-        var type = new TextBlock { TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 6, 0, 0) };
+        var type = new TextBlock { TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 8, 0, 0) };
         type.Inlines.Add(new System.Windows.Documents.Run(Loc.T("Тип игрока: ", "Player type: ")) { Foreground = B("Sub") });
         type.Inlines.Add(new System.Windows.Documents.Run(PlayerAnalysis.PlayerType(axes)) { FontWeight = FontWeights.SemiBold });
         radar.Children.Add(type);
@@ -369,8 +369,8 @@ public partial class StatsView : UserControl
 
         UIElement ServerRow(int number, ServerHours s)
         {
-            var row = new DockPanel { Margin = new Thickness(0, 3, 16, 3), ToolTip = Loc.T($"{s.Name}\n{s.Address}\nпервый раз {s.FirstSeen:d}, последний {s.LastSeen:g}", $"{s.Name}\n{s.Address}\nfirst seen {s.FirstSeen:d}, last seen {s.LastSeen:g}") };
-            var hours = new TextBlock { Text = PlayerAnalysis.FormatHours(s.Played), Style = S("SubText"), Margin = new Thickness(10, 0, 0, 0) };
+            var row = new DockPanel { Margin = new Thickness(0, 4, 16, 4), ToolTip = Loc.T($"{s.Name}\n{s.Address}\nпервый раз {s.FirstSeen:d}, последний {s.LastSeen:g}", $"{s.Name}\n{s.Address}\nfirst seen {s.FirstSeen:d}, last seen {s.LastSeen:g}") };
+            var hours = new TextBlock { Text = PlayerAnalysis.FormatHours(s.Played), Style = S("SubText"), Margin = new Thickness(12, 0, 0, 0) };
             DockPanel.SetDock(hours, Dock.Right);
             row.Children.Add(hours);
             row.Children.Add(new TextBlock { Text = $"{number}. {s.Name}", TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
@@ -389,7 +389,7 @@ public partial class StatsView : UserControl
             var modes = training.GroupBy(s => s.Mode!).Select(g => (Mode: g.Key, Played: TimeSpan.FromTicks(g.Sum(s => s.Played.Ticks)))).OrderByDescending(m => m.Played).ToList();
             UIElement Pair(string left, string right)
             {
-                var row = new DockPanel { Margin = new Thickness(0, 3, 0, 3) };
+                var row = new DockPanel { Margin = new Thickness(0, 4, 0, 4) };
                 var value = new TextBlock { Text = right, Style = S("SubText") };
                 DockPanel.SetDock(value, Dock.Right);
                 row.Children.Add(value);
@@ -423,7 +423,7 @@ public partial class StatsView : UserControl
 
     UIElement SessionCard(ServerHours s)
     {
-        var chart = new ContentControl { Content = StatsCharts.DayBars(s.Sessions, 30), Margin = new Thickness(0, 10, 0, 0) };
+        var chart = new ContentControl { Content = StatsCharts.DayBars(s.Sessions, 30), Margin = new Thickness(0, 12, 0, 0) };
         var group = Guid.NewGuid().ToString("N");
         var month = new RadioButton { Content = Loc.T("1М", "1M"), GroupName = group, Style = S("Segment"), IsChecked = true, Margin = new Thickness(0, 0, 4, 0), ToolTip = Loc.T("Последние 30 дней", "Last 30 days") };
         var week = new RadioButton { Content = Loc.T("7ДН", "7D"), GroupName = group, Style = S("Segment"), Margin = new Thickness(0), ToolTip = Loc.T("Последние 7 дней", "Last 7 days") };
@@ -438,12 +438,12 @@ public partial class StatsView : UserControl
         header.Children.Add(toggle);
         header.Children.Add(new TextBlock { Text = s.Name, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap, ToolTip = s.Name });
 
-        var all = new Button { Content = Loc.T("История сессий", "Session history"), Margin = new Thickness(0, 10, 0, 10), HorizontalContentAlignment = HorizontalAlignment.Center };
+        var all = new Button { Content = Loc.T("История сессий", "Session history"), Margin = new Thickness(0, 12, 0, 12), HorizontalContentAlignment = HorizontalAlignment.Center };
         all.Click += (_, _) => ListDialog(s.Name, Loc.T($"Сессий: {s.Sessions.Count}, всего {PlayerAnalysis.FormatHours(s.Played)}", $"Sessions: {s.Sessions.Count}, {PlayerAnalysis.FormatHours(s.Played)} in total"),
             s.Sessions.AsEnumerable().Reverse().Take(200).Select(x =>
             {
                 var start = x.StartUtc.ToLocalTime();
-                var row = new DockPanel { Margin = new Thickness(0, 3, 6, 3) };
+                var row = new DockPanel { Margin = new Thickness(0, 4, 8, 4) };
                 var length = new TextBlock { Text = RustPlusService.FormatDuration(TimeSpan.FromMinutes(Math.Max(1, Math.Round(x.Length.TotalMinutes)))), Style = S("SubText") };
                 DockPanel.SetDock(length, Dock.Right);
                 row.Children.Add(length);
@@ -466,7 +466,7 @@ public partial class StatsView : UserControl
         var list = new StackPanel();
         foreach (var s in signs)
         {
-            var row = new DockPanel { Margin = new Thickness(0, 6, 0, 0) };
+            var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0) };
             var mark = new TextBlock
             {
                 Text = s.Suspicious ? "" : "",
@@ -510,7 +510,7 @@ public partial class StatsView : UserControl
             }
             groupsPanel.Children.Add(Card(new TextBlock { Text = group.Key, Style = S("H2"), Margin = new Thickness(0, 0, 0, 8) }, grid));
         }
-        var toggle = new Button { Content = Loc.T($"Показать все показатели ({p.Stats.Count})", $"Show all stats ({p.Stats.Count})"), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 10) };
+        var toggle = new Button { Content = Loc.T($"Показать все показатели ({p.Stats.Count})", $"Show all stats ({p.Stats.Count})"), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 8, 0, 12) };
         toggle.Click += (_, _) =>
         {
             bool show = groupsPanel.Visibility != Visibility.Visible;
@@ -525,7 +525,7 @@ public partial class StatsView : UserControl
         ListDialog(Loc.T($"Друзья {p.Name}", $"{p.Name}'s friends"), Loc.T($"Всего {p.Friends.Count}. Нажмите на друга, чтобы открыть его статистику.", $"{p.Friends.Count} in total. Click a friend to open their stats."),
             p.Friends.OrderBy(f => f.Since).Select(f =>
             {
-                var b = new Button { HorizontalContentAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 6, 6), Padding = new Thickness(12, 7, 12, 7) };
+                var b = new Button { HorizontalContentAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 8, 8), Padding = new Thickness(12, 8, 12, 8) };
                 var row = new DockPanel();
                 var since = new TextBlock { Text = Loc.T($"с {f.Since:d}", $"since {f.Since:d}"), Style = S("SubText"), VerticalAlignment = VerticalAlignment.Center };
                 DockPanel.SetDock(since, Dock.Right);
@@ -556,7 +556,7 @@ public partial class StatsView : UserControl
         }
         ListDialog(Loc.T("История ников", "Name history"), Loc.T("Из профиля Steam и из слежки ScrapTune, новые сверху.", "From the Steam profile and ScrapTune tracking, newest first."), unique.Select(r =>
         {
-            var row = new DockPanel { Margin = new Thickness(0, 4, 6, 4) };
+            var row = new DockPanel { Margin = new Thickness(0, 4, 8, 4) };
             var when = new TextBlock { Text = (r.When?.ToString("d") ?? Loc.T("дата неизвестна", "date unknown")) + $" · {r.Source}", Style = S("SubText") };
             DockPanel.SetDock(when, Dock.Right);
             row.Children.Add(when);

@@ -11,7 +11,7 @@
 
         <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
             <DockPanel>
-                <Image DockPanel.Dock="Top" Source="Assets/logo.png" Width="34" Height="34" Margin="0,16,0,14"
+                <Image DockPanel.Dock="Top" Source="Assets/logo.png" Width="34" Height="34" Margin="0,16,0,16"
                        RenderOptions.BitmapScalingMode="HighQuality" ToolTip="{l:T Ru='ScrapTune — настройка Rust и Windows', En='ScrapTune — Rust and Windows tuning'}"
                        ToolTipService.Placement="Right"/>
                 <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,12">
@@ -38,21 +38,21 @@
         </Border>
 
         <DockPanel Grid.Column="1">
-            <Border DockPanel.Dock="Top" Padding="28,18,28,12">
+            <Border DockPanel.Dock="Top" Padding="32,20,32,16">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border x:Name="RustPill" Style="{StaticResource Pill}" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Border x:Name="RustPill" VerticalAlignment="Center" Margin="0,0,16,0">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse x:Name="RustDot" Width="7" Height="7" Margin="0,0,7,0" VerticalAlignment="Center" Fill="{StaticResource Sub}"/>
-                                <TextBlock x:Name="RustStatus" FontSize="12" Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+                                <Ellipse x:Name="RustDot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center" Fill="{StaticResource Sub}"/>
+                                <TextBlock x:Name="RustStatus" FontSize="12" Foreground="{StaticResource Sub}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
-                        <Button Content="{l:T Ru='Запустить Rust', En='Launch Rust'}" Style="{StaticResource Primary}" Click="OnLaunchRust" Margin="0"/>
+                        <Button Content="{l:T Ru='Запустить Rust', En='Launch Rust'}" Click="OnLaunchRust" Margin="0"/>
                     </StackPanel>
                     <TextBlock x:Name="PageTitle" Style="{StaticResource H1}" VerticalAlignment="Center"/>
                 </DockPanel>
             </Border>
-            <ContentControl x:Name="Page" Margin="28,0,20,0"/>
+            <ContentControl x:Name="Page" Margin="32,0,24,0"/>
         </DockPanel>
 
         <!-- Darkens the window while one of the app's own dialogs is open. -->

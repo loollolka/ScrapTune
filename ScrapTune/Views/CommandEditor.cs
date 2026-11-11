@@ -18,7 +18,7 @@ public static class CommandEditor
     public static bool Edit(Guid server, CustomCommand? original)
     {
         var res = Application.Current.Resources;
-        TextBlock Label(string text) => new() { Text = text, Style = (Style)res["SubText"], Margin = new Thickness(0, 12, 0, 5) };
+        TextBlock Label(string text) => new() { Text = text, Style = (Style)res["SubText"], Margin = new Thickness(0, 12, 0, 4) };
 
         var name = new TextBox { Text = original?.Name ?? "" };
         var namePanel = new DockPanel();
@@ -47,20 +47,20 @@ public static class CommandEditor
             {
                 Label(Loc.T("На сколько минут", "For how many minutes")),
                 minutes,
-                new TextBlock { Style = (Style)res["SubText"], Margin = new Thickness(0, 6, 0, 0), Text = Loc.T("В чате можно указать другое время: «!печки 45» — минуты, «!печки 2ч» или «2h», «!печки 30с» или «30s». «!выкл печки» (или «!off печки») выключит раньше.", "In chat you can give another time: “!heaters 45” is minutes, “!heaters 2h” is hours, “!heaters 30s” is seconds. “!off heaters” turns them off early.") },
+                new TextBlock { Style = (Style)res["SubText"], Margin = new Thickness(0, 8, 0, 0), Text = Loc.T("В чате можно указать другое время: «!печки 45» — минуты, «!печки 2ч» или «2h», «!печки 30с» или «30s». «!выкл печки» (или «!off печки») выключит раньше.", "In chat you can give another time: “!heaters 45” is minutes, “!heaters 2h” is hours, “!heaters 30s” is seconds. “!off heaters” turns them off early.") },
             },
         };
 
         var reply = new TextBox { Text = original?.Text ?? "", MaxLength = 200 };
         var textPanel = new StackPanel { Children = { Label(Loc.T("Текст ответа", "Reply text")), reply } };
 
-        var onlyMe = new CheckBox { Content = Loc.T("Только я — тиммейты не смогут её запускать", "Only me: teammates cannot run it"), IsChecked = original?.OnlyMe == true, Margin = new Thickness(0, 14, 0, 0) };
+        var onlyMe = new CheckBox { Content = Loc.T("Только я — тиммейты не смогут её запускать", "Only me: teammates cannot run it"), IsChecked = original?.OnlyMe == true, Margin = new Thickness(0, 16, 0, 0) };
 
         var form = new StackPanel
         {
             Children = { Label(Loc.T("Слово в чате", "Word in chat")), namePanel, Label(Loc.T("Что делает", "What it does")), actionPanel, devicePanel, timePanel, textPanel, onlyMe },
         };
-        ((TextBlock)form.Children[0]).Margin = new Thickness(0, 0, 0, 5);
+        ((TextBlock)form.Children[0]).Margin = new Thickness(0, 0, 0, 4);
 
         CommandAction Selected() => radios.FirstOrDefault(r => r.IsChecked == true)?.Tag is CommandAction a ? a : CommandAction.On;
         void UpdateVisibility()

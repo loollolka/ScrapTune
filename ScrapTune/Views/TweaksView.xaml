@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel>
         <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
-                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+                CornerRadius="10" Padding="16,12" Margin="0,8,8,16">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="{l:T Ru='Отменить', En='Undo'}" Click="OnReset"/>
@@ -24,14 +24,14 @@
                         <DataTemplate>
                             <Border Style="{StaticResource CardBox}" Padding="0">
                                 <StackPanel>
-                                    <StackPanel Margin="16,14,16,8">
+                                    <StackPanel Margin="16,16,16,8">
                                         <TextBlock Text="{Binding Name}" Style="{StaticResource H2}"/>
                                         <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}"/>
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding Rows}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="16,10">
+                                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="16,12">
                                                     <DockPanel>
                                                         <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center"
                                                                   IsChecked="{Binding IsOn, Mode=TwoWay}" IsEnabled="{Binding Available}" Margin="16,0,0,0"/>

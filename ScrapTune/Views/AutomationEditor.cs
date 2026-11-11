@@ -10,7 +10,7 @@ public static class AutomationEditor
     public static bool Add(Guid server)
     {
         var res = Application.Current.Resources;
-        TextBlock Label(string text) => new() { Text = text, Style = (Style)res["SubText"], Margin = new Thickness(0, 12, 0, 5) };
+        TextBlock Label(string text) => new() { Text = text, Style = (Style)res["SubText"], Margin = new Thickness(0, 12, 0, 4) };
         TextBlock Hint(string text) => new() { Text = text, Style = (Style)res["SubText"] };
         var group = Guid.NewGuid().ToString("N");
 
@@ -47,14 +47,14 @@ public static class AutomationEditor
             commandHint.Text = night
                 ? Loc.T("Ночью устройства команды включатся, утром выключатся.", "At night the command's devices turn on, in the morning they turn off.")
                 : Loc.T("Команда выполнится, как будто её написали в чат; ответ придёт в чат и в уведомления, как выбрано в таблице «Уведомления».", "The command runs as if it was typed in chat; the reply goes to chat and notifications as set in the “Notifications” table.");
-            commandHint.Margin = new Thickness(0, 6, 0, 0);
+            commandHint.Margin = new Thickness(0, 8, 0, 0);
         }
         byAlarm.Checked += (_, _) => Update();
         byNight.Checked += (_, _) => Update();
         Update();
 
         var form = new StackPanel { Children = { Label(Loc.T("Когда", "When")), triggerPanel, alarmPanel, commandPanel } };
-        ((TextBlock)form.Children[0]).Margin = new Thickness(0, 0, 0, 5);
+        ((TextBlock)form.Children[0]).Margin = new Thickness(0, 0, 0, 4);
 
         AutoRule? result = null;
         string? Validate()

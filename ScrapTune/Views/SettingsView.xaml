@@ -6,9 +6,9 @@
             <Border Style="{StaticResource CardBox}">
                 <StackPanel>
                     <TextBlock Text="{l:T Ru='Папка с игрой', En='Game folder'}" Style="{StaticResource H2}"/>
-                    <TextBlock x:Name="RustPath" FontFamily="Consolas" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="RustPath" FontFamily="{StaticResource Mono}" Margin="0,8,0,2"/>
                     <TextBlock x:Name="RustProblem" Style="{StaticResource SubText}" Foreground="{StaticResource Bad}"/>
-                    <WrapPanel Margin="0,10,0,0">
+                    <WrapPanel Margin="0,12,0,0">
                         <Button Content="{l:T Ru='Найти через Steam', En='Find through Steam'}" Click="OnDetect"/>
                         <Button Content="{l:T Ru='Выбрать папку…', En='Pick folder…'}" Click="OnBrowse"/>
                         <Button Content="{l:T Ru='Открыть', En='Open'}" Click="OnOpenRust"/>
@@ -22,7 +22,7 @@
                     <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8" Text="{l:T Ru='То же, что «Свойства → Параметры запуска» у Rust в Steam. Для сохранения Steam должен быть закрыт.', En='The same as “Properties → Launch options” for Rust in Steam. Steam must be closed to save.'}"/>
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="{l:T Ru='Сохранить', En='Save'}" Click="OnSaveLaunch" Margin="8,0,0,0"/>
-                        <TextBox x:Name="LaunchOptions" FontFamily="Consolas"/>
+                        <TextBox x:Name="LaunchOptions" FontFamily="{StaticResource Mono}"/>
                     </DockPanel>
                 </StackPanel>
             </Border>
@@ -32,35 +32,35 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource CardBox}" Margin="0,0,5,10">
+                <Border Style="{StaticResource CardBox}" Margin="0,0,4,12">
                     <StackPanel>
                         <TextBlock Text="{l:T Ru='Конфиги настроек', En='Settings configs'}" Style="{StaticResource H2}"/>
                         <TextBlock Text="{l:T Ru='Снимки client.cfg: графика и твики.', En='Snapshots of client.cfg: graphics and tweaks.'}" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
                         <ListBox x:Name="SettingsProfiles" Height="140"/>
                         <WrapPanel Margin="0,8,0,0" Tag="settings">
-                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,8,8"/>
                         </WrapPanel>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource CardBox}" Margin="5,0,0,10">
+                <Border Grid.Column="1" Style="{StaticResource CardBox}" Margin="4,0,0,12">
                     <StackPanel>
                         <TextBlock Text="{l:T Ru='Конфиги биндов', En='Bind configs'}" Style="{StaticResource H2}"/>
                         <TextBlock Text="{l:T Ru='Снимки keys.cfg: управление в игре.', En='Snapshots of keys.cfg: in-game controls.'}" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
                         <ListBox x:Name="BindsProfiles" Height="140"/>
                         <WrapPanel Margin="0,8,0,0" Tag="binds">
-                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,6,6"/>
-                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,8,8"/>
+                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,8,8"/>
                         </WrapPanel>
                     </StackPanel>
                 </Border>
@@ -84,8 +84,8 @@
                 <StackPanel>
                     <TextBlock Text="Язык · Language" Style="{StaticResource H2}" Margin="0,0,0,8"/>
                     <WrapPanel>
-                        <RadioButton x:Name="LangAuto" GroupName="lang" Style="{StaticResource Segment}" Content="{l:T Ru='Как в Windows', En='Same as Windows'}" Click="OnLanguage" Margin="0,0,6,0"/>
-                        <RadioButton x:Name="LangRu" GroupName="lang" Style="{StaticResource Segment}" Content="Русский" Click="OnLanguage" Margin="0,0,6,0"/>
+                        <RadioButton x:Name="LangAuto" GroupName="lang" Style="{StaticResource Segment}" Content="{l:T Ru='Как в Windows', En='Same as Windows'}" Click="OnLanguage" Margin="0,0,8,0"/>
+                        <RadioButton x:Name="LangRu" GroupName="lang" Style="{StaticResource Segment}" Content="Русский" Click="OnLanguage" Margin="0,0,8,0"/>
                         <RadioButton x:Name="LangEn" GroupName="lang" Style="{StaticResource Segment}" Content="English" Click="OnLanguage"/>
                     </WrapPanel>
                     <TextBlock x:Name="LangHint" Style="{StaticResource SubText}" Margin="0,8,0,0"
@@ -110,7 +110,7 @@
                             <TextBlock Style="{StaticResource SubText}" Text="{l:T Ru='Всплывающие уведомления о слежке, вайпах и событиях Rust+.', En='Pop-up notifications about tracking, wipes and Rust+ events.'}"/>
                         </StackPanel>
                     </DockPanel>
-                    <Button Content="{l:T Ru='Показать тестовое уведомление', En='Show a test notification'}" Click="OnTestNotify" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                    <Button Content="{l:T Ru='Показать тестовое уведомление', En='Show a test notification'}" Click="OnTestNotify" HorizontalAlignment="Left" Margin="0,12,0,0"/>
                 </StackPanel>
             </Border>
 

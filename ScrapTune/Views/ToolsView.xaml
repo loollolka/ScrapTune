@@ -6,9 +6,9 @@
             <Border Style="{StaticResource CardBox}">
                 <StackPanel>
                     <TextBlock Text="{l:T Ru='Калибровка яркости для ночи', En='Night brightness calibration'}" Style="{StaticResource H2}"/>
-                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,12"
                                Text="{l:T Ru='Осветляет тёмные участки на всём экране через гамму видеокарты — ночью в Rust видно дальше. Днём лучше выключать. Горячая клавиша Ctrl+F11 включает и выключает.', En='Brightens dark areas on the whole screen through the video card gamma, so you see farther at night in Rust. Better turned off during the day. The Ctrl+F11 hotkey turns it on and off.'}"/>
-                    <DockPanel Margin="0,0,0,10">
+                    <DockPanel Margin="0,0,0,12">
                         <TextBlock DockPanel.Dock="Right" x:Name="GammaValue" Width="50" TextAlignment="Right" VerticalAlignment="Center"/>
                         <Slider x:Name="GammaSlider" Minimum="1.1" Maximum="2.4" TickFrequency="0.1" IsSnapToTickEnabled="True" ValueChanged="OnGammaChanged"/>
                     </DockPanel>
@@ -23,7 +23,7 @@
                     <TextBlock Text="{l:T Ru='Фикс Zapret', En='Zapret fix'}" Style="{StaticResource H2}"/>
                     <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8"
                                Text="{l:T Ru='Если при запуске Rust отваливается Discord, причина часто в службе драйвера WinDivert, которую оставляет Zapret. Порядок: отключите службу Zapret и перезагрузите ПК → запустите Zapret вручную через .bat → нажмите «Исправить» → запустите Rust и Discord.', En='If Discord drops when Rust starts, the cause is often the WinDivert driver service that Zapret leaves behind. Steps: turn off the Zapret service and restart the PC → start Zapret manually with its .bat → press “Fix” → start Rust and Discord.'}"/>
-                    <TextBlock x:Name="ZapretState" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="ZapretState" Margin="0,0,0,12"/>
                     <WrapPanel>
                         <Button Content="{l:T Ru='Исправить', En='Fix'}" Click="OnZapret"/>
                         <Button Content="{l:T Ru='Проверить', En='Check'}" Click="OnZapretCheck"/>
@@ -32,7 +32,7 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="{l:T Ru='Полезные сайты', En='Useful sites'}" Style="{StaticResource H2}" Margin="0,6,0,8"/>
+            <TextBlock Text="{l:T Ru='Полезные сайты', En='Useful sites'}" Style="{StaticResource H2}" Margin="0,8,0,8"/>
             <ItemsControl x:Name="Links">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -41,7 +41,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Button Click="OnLink" Tag="{Binding Url}" HorizontalContentAlignment="Stretch" Padding="14,12" Margin="0,0,8,8">
+                        <Button Click="OnLink" Tag="{Binding Url}" HorizontalContentAlignment="Stretch" Padding="16,12" Margin="0,0,8,8">
                             <StackPanel>
                                 <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}"/>

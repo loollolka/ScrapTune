@@ -4,10 +4,10 @@
         Title="{l:T Ru='Карта сервера — ScrapTune', En='Server map — ScrapTune'}" Width="920" Height="960" MinWidth="520" MinHeight="560" Icon="/Assets/app.ico"
         Background="{StaticResource Bg}" FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="16,10">
+        <Border DockPanel.Dock="Top" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="16,12">
             <StackPanel>
                 <WrapPanel x:Name="Legend"/>
-                <TextBlock x:Name="Status" Style="{StaticResource SubText}" Margin="0,6,0,0"/>
+                <TextBlock x:Name="Status" Style="{StaticResource SubText}" Margin="0,8,0,0"/>
             </StackPanel>
         </Border>
         <Border x:Name="Viewport" ClipToBounds="True" Background="#0B2235" Cursor="Hand">

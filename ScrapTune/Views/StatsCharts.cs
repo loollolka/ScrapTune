@@ -12,7 +12,7 @@ namespace ScrapTune.Views;
 public static class StatsCharts
 {
     static readonly CultureInfo Ru = CultureInfo.GetCultureInfo(Loc.En ? "en-US" : "ru-RU");
-    static readonly Color Amber = Color.FromRgb(0xF5, 0x9E, 0x0B);
+    static readonly Color Amber = Color.FromRgb(0xE0, 0xA6, 0x3E);
 
     static Brush B(string key) => (Brush)Application.Current.Resources[key];
     static Style S(string key) => (Style)Application.Current.Resources[key];
@@ -35,13 +35,13 @@ public static class StatsCharts
         content.Children.Add(text);
         return new Border
         {
-            Background = background ?? B("Panel"), BorderBrush = B("Line"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12),
-            Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 8, 8), Child = content, ToolTip = tip, MinHeight = 58,
+            Background = background ?? B("Panel"), BorderBrush = B("Line"), BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(12),
+            Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 8, 8), Child = content, ToolTip = tip, MinHeight = 58,
         };
     }
 
     public static TextBlock SectionTitle(string text) =>
-        new() { Text = text, Style = S("H2"), Margin = new Thickness(2, 10, 0, 10) };
+        new() { Text = text, Style = S("H2"), Margin = new Thickness(2, 12, 0, 12) };
 
     // ---- gauge ------------------------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ public static class StatsCharts
         canvas.Children.Add(value);
 
         var panel = new StackPanel { ToolTip = g.Detail };
-        panel.Children.Add(new TextBlock { Text = g.Title, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 0, 0, 6) });
+        panel.Children.Add(new TextBlock { Text = g.Title, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 0, 0, 8) });
         // The card can be narrower than the drawing; shrink the dial rather than clip it.
         panel.Children.Add(new Viewbox { Child = canvas, StretchDirection = StretchDirection.DownOnly, MaxWidth = w });
         panel.Children.Add(new TextBlock { Text = g.Verdict, Foreground = LevelBrush(g.Level), FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 4, 0, 0) });
@@ -179,8 +179,8 @@ public static class StatsCharts
         panel.Children.Add(bar);
         return new Border
         {
-            Background = B("Panel"), BorderBrush = B("Line"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12),
-            Padding = new Thickness(14, 10, 14, 12), Margin = new Thickness(0, 0, 8, 8), Child = panel,
+            Background = B("Panel"), BorderBrush = B("Line"), BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(12),
+            Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 8, 8), Child = panel,
             ToolTip = Loc.T($"{r.PerHour.ToString("N0", Ru)} в час игры. Полоса: мало — обычно — много.", $"{r.PerHour.ToString("N0", Ru)} per hour of play. Bar: low — typical — high."),
         };
     }

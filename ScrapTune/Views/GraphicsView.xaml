@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel>
         <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
-                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+                CornerRadius="10" Padding="16,12" Margin="0,8,8,16">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="{l:T Ru='Отменить', En='Undo'}" Click="OnReset"/>
@@ -20,7 +20,7 @@
                 </Border>
 
                 <TextBlock Text="{l:T Ru='Пресеты', En='Presets'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
-                <ItemsControl x:Name="Presets" Margin="0,0,0,10">
+                <ItemsControl x:Name="Presets" Margin="0,0,0,12">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Rows="1"/>
@@ -28,7 +28,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Button Click="OnPreset" Tag="{Binding}" HorizontalContentAlignment="Stretch" Padding="14,12" Margin="0,0,8,0">
+                            <Button Click="OnPreset" Tag="{Binding}" HorizontalContentAlignment="Stretch" Padding="16,12" Margin="0,0,8,0">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" Style="{StaticResource H2}"/>
                                     <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}"/>
@@ -47,7 +47,7 @@
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentText}" Style="{StaticResource SubText}"/>
                                         <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
                                     </DockPanel>
-                                    <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}" Margin="0,2,0,10"/>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}" Margin="0,2,0,12"/>
                                     <ItemsControl ItemsSource="{Binding Levels}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -70,15 +70,15 @@
                 <Border Style="{StaticResource CardBox}">
                     <StackPanel>
                         <TextBlock Text="{l:T Ru='Все параметры client.cfg', En='All client.cfg settings'}" Style="{StaticResource H2}"/>
-                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,12"
                                    Text="{l:T Ru='Полный список настроек игры. Меняйте значение прямо в таблице — изменённые строки сохранятся по кнопке «Применить».', En='The full list of game settings. Change a value right in the table; changed rows are saved with the “Apply” button.'}"/>
                         <TextBox x:Name="Search" TextChanged="OnSearch" Margin="0,0,0,8" ToolTip="{l:T Ru='Поиск по названию параметра', En='Search by setting name'}"/>
                         <ListBox x:Name="AllCvars" Height="360" VirtualizingPanel.IsVirtualizing="True">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel>
-                                        <TextBox DockPanel.Dock="Right" Width="220" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Padding="6,3"/>
-                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontFamily="Consolas"/>
+                                        <TextBox DockPanel.Dock="Right" Width="220" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Padding="6,4"/>
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontFamily="{StaticResource Mono}"/>
                                     </DockPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>

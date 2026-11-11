@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel>
         <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
-                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+                CornerRadius="10" Padding="16,12" Margin="0,8,8,16">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="{l:T Ru='Отменить', En='Undo'}" Click="OnReset"/>
@@ -19,12 +19,12 @@
                 <ColumnDefinition Width="320"/>
             </Grid.ColumnDefinitions>
 
-            <Border Style="{StaticResource CardBox}" Margin="0,0,10,0">
+            <Border Style="{StaticResource CardBox}" Margin="0,0,12,0">
                 <DockPanel>
                     <Border x:Name="Problem" DockPanel.Dock="Top" Style="{StaticResource Banner}" Visibility="Collapsed">
                         <TextBlock x:Name="ProblemText"/>
                     </Border>
-                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                         <Button DockPanel.Dock="Right" Content="{l:T Ru='Найти по клавише', En='Find by key'}" Click="OnFindByKey" Margin="8,0,0,0"/>
                         <TextBox x:Name="Search" TextChanged="OnSearch" ToolTip="{l:T Ru='Поиск по клавише, команде или названию', En='Search by key, command or name'}"/>
                     </DockPanel>
@@ -32,12 +32,12 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel>
-                                    <Border DockPanel.Dock="Left" Background="{StaticResource CardHover}" CornerRadius="5" Padding="8,3" Margin="0,0,12,0" MinWidth="110">
-                                        <TextBlock Text="{Binding KeyTitle}" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                                    <Border DockPanel.Dock="Left" Background="{StaticResource CardHover}" CornerRadius="5" Padding="8,4" Margin="0,0,12,0" MinWidth="110">
+                                        <TextBlock Text="{Binding KeyTitle}" FontFamily="{StaticResource Mono}" HorizontalAlignment="Center"/>
                                     </Border>
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Title}"/>
-                                        <TextBlock Text="{Binding Command}" Style="{StaticResource SubText}" FontFamily="Consolas" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                        <TextBlock Text="{Binding Command}" Style="{StaticResource SubText}" FontFamily="{StaticResource Mono}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                     </StackPanel>
                                 </DockPanel>
                             </DataTemplate>
@@ -52,17 +52,17 @@
                         <StackPanel>
                             <TextBlock x:Name="EditorTitle" Text="{l:T Ru='Новый бинд', En='New bind'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
                             <TextBlock Text="{l:T Ru='Клавиша', En='Key'}" Style="{StaticResource SubText}"/>
-                            <DockPanel Margin="0,4,0,10">
+                            <DockPanel Margin="0,4,0,12">
                                 <Button DockPanel.Dock="Right" Content="{l:T Ru='Нажать…', En='Press…'}" Click="OnCaptureKey" Margin="8,0,0,0"/>
-                                <TextBox x:Name="KeyBox" FontFamily="Consolas"/>
+                                <TextBox x:Name="KeyBox" FontFamily="{StaticResource Mono}"/>
                             </DockPanel>
                             <TextBlock Text="{l:T Ru='Команды (через ;). Значения через ~ переключаются по кругу при каждом нажатии.', En='Commands (separated by ;). Values separated by ~ cycle with each press.'}" Style="{StaticResource SubText}"/>
-                            <TextBox x:Name="CommandBox" FontFamily="Consolas" Margin="0,4,0,8" AcceptsReturn="False" TextWrapping="Wrap" MinHeight="60"/>
+                            <TextBox x:Name="CommandBox" FontFamily="{StaticResource Mono}" Margin="0,4,0,8" AcceptsReturn="False" TextWrapping="Wrap" MinHeight="60"/>
                             <Button Content="{l:T Ru='Добавить команду из каталога…', En='Add a command from the catalog…'}" Style="{StaticResource Link}" HorizontalAlignment="Left" Click="OnCatalog" Margin="0,0,0,12"/>
                             <WrapPanel>
-                                <Button Content="{l:T Ru='Сохранить бинд', En='Save bind'}" Style="{StaticResource Primary}" Click="OnUpsert" Margin="0,0,8,6"/>
-                                <Button Content="{l:T Ru='Новый', En='New'}" Click="OnNew" Margin="0,0,8,6"/>
-                                <Button x:Name="DeleteButton" Content="{l:T Ru='Удалить', En='Delete'}" Click="OnDelete" Margin="0,0,0,6"/>
+                                <Button Content="{l:T Ru='Сохранить бинд', En='Save bind'}" Style="{StaticResource Primary}" Click="OnUpsert" Margin="0,0,8,8"/>
+                                <Button Content="{l:T Ru='Новый', En='New'}" Click="OnNew" Margin="0,0,8,8"/>
+                                <Button x:Name="DeleteButton" Content="{l:T Ru='Удалить', En='Delete'}" Click="OnDelete" Margin="0,0,0,8"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
@@ -74,7 +74,7 @@
                             <ItemsControl x:Name="Ready">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Button Click="OnReady" Tag="{Binding}" HorizontalContentAlignment="Stretch" Margin="0,0,0,6" Padding="10,8">
+                                        <Button Click="OnReady" Tag="{Binding}" HorizontalContentAlignment="Stretch" Margin="0,0,0,8" Padding="12,8">
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Title}"/>
                                                 <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}"/>

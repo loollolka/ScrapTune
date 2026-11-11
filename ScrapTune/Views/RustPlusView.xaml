@@ -7,19 +7,19 @@
             <ColumnDefinition Width="380"/>
         </Grid.ColumnDefinitions>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,12,0">
             <StackPanel>
                 <Border Style="{StaticResource CardBox}">
                     <StackPanel>
                         <TextBlock Text="{l:T Ru='Доступ Rust+', En='Rust+ access'}" Style="{StaticResource H2}"/>
                         <TextBlock x:Name="AccessState" Margin="0,4,0,8"/>
                         <WrapPanel>
-                            <Button x:Name="ImportButton" Content="{l:T Ru='Импортировать rustplus.config.json', En='Import rustplus.config.json'}" Style="{StaticResource Primary}" Click="OnImport" Margin="0,0,8,6"/>
-                            <Button x:Name="ForgetButton" Content="{l:T Ru='Удалить доступ', En='Remove access'}" Click="OnForget" Margin="0,0,0,6"/>
+                            <Button x:Name="ImportButton" Content="{l:T Ru='Импортировать rustplus.config.json', En='Import rustplus.config.json'}" Style="{StaticResource Primary}" Click="OnImport" Margin="0,0,8,8"/>
+                            <Button x:Name="ForgetButton" Content="{l:T Ru='Удалить доступ', En='Remove access'}" Click="OnForget" Margin="0,0,0,8"/>
                         </WrapPanel>
                         <StackPanel x:Name="HowToPanel">
                             <TextBlock x:Name="HowTo" Style="{StaticResource SubText}" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                            <WrapPanel Margin="0,6,0,0">
+                            <WrapPanel Margin="0,8,0,0">
                                 <Button Content="{l:T Ru='Скачать Node.js', En='Download Node.js'}" Style="{StaticResource Link}" Click="OnNode" Margin="0,0,16,0"/>
                                 <Button Content="{l:T Ru='Скопировать команду', En='Copy command'}" Style="{StaticResource Link}" Click="OnCopyCommand"/>
                             </WrapPanel>
@@ -34,12 +34,12 @@
                             <Button x:Name="MapButton" DockPanel.Dock="Right" Content="{l:T Ru='Карта сервера', En='Server map'}" Style="{StaticResource Primary}" Click="OnMap" Margin="0"/>
                             <TextBlock Text="{l:T Ru='Серверы', En='Servers'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
                         </DockPanel>
-                        <TextBlock x:Name="ServerState" Style="{StaticResource SubText}" Margin="0,6,0,8"/>
+                        <TextBlock x:Name="ServerState" Style="{StaticResource SubText}" Margin="0,8,0,8"/>
                         <ItemsControl x:Name="Servers">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <DockPanel Margin="0,0,0,6">
-                                        <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveServer" Tag="{Binding}" Padding="8,5" ToolTip="{l:T Ru='Убрать сервер', En='Remove server'}"/>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveServer" Tag="{Binding}" Padding="8,4" ToolTip="{l:T Ru='Убрать сервер', En='Remove server'}"/>
                                         <RadioButton GroupName="active" Style="{StaticResource Segment}" Content="{Binding Title}" Tag="{Binding}"
                                                      Checked="OnActiveServer" Loaded="OnServerLoaded" Margin="0,0,8,0"/>
                                     </DockPanel>
@@ -57,7 +57,7 @@
                         <ItemsControl x:Name="Devices">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <DockPanel Margin="0,0,0,10">
+                                    <DockPanel Margin="0,0,0,12">
                                         <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IsOn, Mode=OneWay}" Click="OnSwitch" Tag="{Binding}"
                                                   Visibility="{Binding SwitchVisibility}" VerticalAlignment="Center"/>
                                         <StackPanel>
@@ -80,15 +80,15 @@
                             <Button x:Name="AddCommandButton" DockPanel.Dock="Right" Content="{l:T Ru='Добавить команду', En='Add command'}" Style="{StaticResource Primary}" Click="OnAddCommand" Margin="0"/>
                             <TextBlock Text="{l:T Ru='Свои команды', En='Custom commands'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
                         </DockPanel>
-                        <TextBlock x:Name="CommandsHint" Style="{StaticResource SubText}" Margin="0,6,0,10"/>
+                        <TextBlock x:Name="CommandsHint" Style="{StaticResource SubText}" Margin="0,8,0,12"/>
                         <ItemsControl x:Name="CommandsList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <DockPanel Margin="0,0,0,10">
+                                    <DockPanel Margin="0,0,0,12">
                                         <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveCommand" Tag="{Binding Command}"
-                                                Padding="8,5" Margin="6,0,0,0" ToolTip="{l:T Ru='Удалить команду', En='Delete command'}" VerticalAlignment="Center"/>
+                                                Padding="8,4" Margin="8,0,0,0" ToolTip="{l:T Ru='Удалить команду', En='Delete command'}" VerticalAlignment="Center"/>
                                         <Button DockPanel.Dock="Right" Content="&#xE70F;" FontFamily="{StaticResource Icons}" Click="OnEditCommand" Tag="{Binding Command}"
-                                                Padding="8,5" Margin="0" ToolTip="{l:T Ru='Изменить', En='Edit'}" VerticalAlignment="Center"/>
+                                                Padding="8,4" Margin="0" ToolTip="{l:T Ru='Изменить', En='Edit'}" VerticalAlignment="Center"/>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
                                             <TextBlock Text="{Binding Details}" Style="{StaticResource SubText}"/>
@@ -108,13 +108,13 @@
                             <Button x:Name="AddRuleButton" DockPanel.Dock="Right" Content="{l:T Ru='Добавить правило', En='Add rule'}" Style="{StaticResource Primary}" Click="OnAddRule" Margin="0"/>
                             <TextBlock Text="{l:T Ru='Автоматика', En='Automation'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
                         </DockPanel>
-                        <TextBlock x:Name="RulesHint" Style="{StaticResource SubText}" Margin="0,6,0,10"/>
+                        <TextBlock x:Name="RulesHint" Style="{StaticResource SubText}" Margin="0,8,0,12"/>
                         <ItemsControl x:Name="RulesList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel Margin="0,0,0,8">
                                         <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveRule" Tag="{Binding Rule}"
-                                                Padding="8,5" Margin="6,0,0,0" ToolTip="{l:T Ru='Удалить правило', En='Delete rule'}" VerticalAlignment="Center"/>
+                                                Padding="8,4" Margin="8,0,0,0" ToolTip="{l:T Ru='Удалить правило', En='Delete rule'}" VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding Text}" VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </DataTemplate>
@@ -131,10 +131,10 @@
                             <Button DockPanel.Dock="Right" Content="{l:T Ru='Найти', En='Find'}" Click="OnShopSearch" Margin="8,0,0,0" IsDefault="False"/>
                             <TextBox x:Name="ShopQuery" KeyDown="OnShopKey" ToolTip="{l:T Ru='Например: калаш, сера, m249, Assault Rifle', En='For example: ak, sulfur, m249, Assault Rifle'}"/>
                         </DockPanel>
-                        <ItemsControl x:Name="ShopResults" Margin="0,10,0,0">
+                        <ItemsControl x:Name="ShopResults" Margin="0,12,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Text}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding Text}" Margin="0,0,0,4"/>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -153,7 +153,7 @@
                                 <DataTemplate>
                                     <DockPanel Margin="0,0,0,8">
                                         <Button DockPanel.Dock="Right" Content="{Binding RoleText}" Tag="{Binding}" Click="OnRole" IsEnabled="{Binding CanChange}"
-                                                Padding="10,4" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{l:T Ru='Роль в командах чата: нажмите, чтобы сменить', En='Role for chat commands: click to change'}"/>
+                                                Padding="12,4" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{l:T Ru='Роль в командах чата: нажмите, чтобы сменить', En='Role for chat commands: click to change'}"/>
                                         <StackPanel>
                                             <TextBlock Text="{Binding Name}"/>
                                             <TextBlock Text="{Binding Status}" Style="{StaticResource SubText}"/>
@@ -175,7 +175,7 @@
                             <ItemsControl x:Name="ChatList">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Margin="0,0,6,8">
+                                        <StackPanel Margin="0,0,8,8">
                                             <TextBlock Text="{Binding Header}" Style="{StaticResource SubText}"/>
                                             <TextBlock Text="{Binding Message}"/>
                                         </StackPanel>
@@ -205,8 +205,8 @@
                             <TextBlock Grid.Column="2" Text="{l:T Ru='Чат Rust', En='Rust chat'}" Style="{StaticResource SubText}" HorizontalAlignment="Center"/>
                         </Grid>
                         <StackPanel x:Name="RouteRows"/>
-                        <DockPanel Margin="0,10,0,0">
-                            <TextBlock Text="{l:T Ru='ч', En='h'}" Style="{StaticResource SubText}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <DockPanel Margin="0,12,0,0">
+                            <TextBlock Text="{l:T Ru='ч', En='h'}" Style="{StaticResource SubText}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0"/>
                             <TextBox x:Name="UpkeepHours" DockPanel.Dock="Right" Width="48" LostFocus="OnUpkeepHours" KeyDown="OnUpkeepKey"/>
                             <TextBlock Text="{l:T Ru='Апкип: предупреждать, когда осталось меньше', En='Upkeep: warn when less than this is left'}" Style="{StaticResource SubText}" VerticalAlignment="Center"/>
                         </DockPanel>
@@ -220,7 +220,7 @@
                         <ItemsControl x:Name="JournalList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding}" Style="{StaticResource SubText}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource SubText}" Margin="0,0,0,4"/>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

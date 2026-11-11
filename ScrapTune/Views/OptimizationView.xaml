@@ -6,7 +6,7 @@
     </UserControl.Resources>
     <DockPanel>
         <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
-                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+                CornerRadius="10" Padding="16,12" Margin="0,8,8,16">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="{l:T Ru='Откатить…', En='Roll back…'}" Click="OnRollback"/>
@@ -38,8 +38,8 @@
                         <ItemsControl x:Name="Health">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <DockPanel Margin="0,6,0,0">
-                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Mark}" Foreground="{Binding Brush}" FontFamily="{StaticResource Icons}" FontSize="15" Width="26" Margin="0,1,0,0"/>
+                                    <DockPanel Margin="0,8,0,0">
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Mark}" Foreground="{Binding Brush}" FontFamily="{StaticResource Icons}" FontSize="15" Width="26" Margin="0,2,0,0"/>
                                         <StackPanel>
                                             <TextBlock Text="{Binding Title}"/>
                                             <TextBlock Text="{Binding Text}" Style="{StaticResource SubText}"/>
@@ -51,8 +51,8 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="{l:T Ru='Твики Windows', En='Windows tweaks'}" Style="{StaticResource H2}" Margin="0,6,0,4"/>
-                <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,10"
+                <TextBlock Text="{l:T Ru='Твики Windows', En='Windows tweaks'}" Style="{StaticResource H2}" Margin="0,8,0,4"/>
+                <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,12"
                            Text="{l:T Ru='Отметьте нужное и нажмите «Применить выбранные». Перед изменениями сохраняется резервная копия — вернуть всё можно кнопкой «Откатить».', En='Tick what you need and press “Apply selected”. A backup is saved before the changes, and you can undo everything with “Roll back”.'}"/>
                 <ItemsControl x:Name="Tweaks">
                     <ItemsControl.ItemTemplate>
@@ -63,12 +63,12 @@
                                               IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding CanApply}"/>
                                     <StackPanel>
                                         <WrapPanel>
-                                            <TextBlock Text="{Binding Title}" Style="{StaticResource H2}" Margin="0,0,10,0"/>
-                                            <Border Background="{StaticResource AccentSoft}" CornerRadius="4" Padding="6,1" Margin="0,0,6,0"
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource H2}" Margin="0,0,12,0"/>
+                                            <Border Background="{StaticResource CardHover}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0"
                                                     Visibility="{Binding Recommended, Converter={StaticResource Vis}}">
-                                                <TextBlock Text="{l:T Ru='рекомендуем', En='recommended'}" FontSize="11" Foreground="{StaticResource Accent}"/>
+                                                <TextBlock Text="{l:T Ru='рекомендуем', En='recommended'}" FontSize="11" Foreground="{StaticResource Sub}"/>
                                             </Border>
-                                            <Border Background="{StaticResource CardHover}" CornerRadius="4" Padding="6,1"
+                                            <Border Background="{StaticResource CardHover}" CornerRadius="4" Padding="6,2"
                                                     Visibility="{Binding NeedsReboot, Converter={StaticResource Vis}}">
                                                 <TextBlock Text="{l:T Ru='нужна перезагрузка', En='restart needed'}" FontSize="11" Foreground="{StaticResource Sub}"/>
                                             </Border>
@@ -77,7 +77,7 @@
                                         <TextBlock Text="{Binding Details}" Style="{StaticResource SubText}" Margin="0,4,0,0"/>
                                         <TextBlock Text="{Binding Warning}" Foreground="{StaticResource Bad}" FontSize="12" Margin="0,4,0,0"
                                                    Visibility="{Binding HasWarning, Converter={StaticResource Vis}}"/>
-                                        <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12" Margin="0,6,0,0"/>
+                                        <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12" Margin="0,8,0,0"/>
                                     </StackPanel>
                                 </DockPanel>
                             </Border>

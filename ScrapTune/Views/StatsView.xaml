@@ -6,7 +6,7 @@
             <Border x:Name="KeyCard" Style="{StaticResource CardBox}">
                 <StackPanel>
                     <TextBlock Text="{l:T Ru='Ключ Steam Web API', En='Steam Web API key'}" Style="{StaticResource H2}"/>
-                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,12"
                                Text="{l:T Ru='Статистика берётся напрямую у Steam по вашему личному ключу. Получить его бесплатно: войдите на steamcommunity.com/dev/apikey в своём браузере, в поле домена впишите любое слово (например localhost). Ключ хранится только на этом ПК в зашифрованном виде.', En='Stats come straight from Steam with your personal key. Get it for free: sign in at steamcommunity.com/dev/apikey in your browser and type any word in the domain field (for example localhost). The key is stored only on this PC, encrypted.'}"/>
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="{l:T Ru='Сохранить', En='Save'}" Style="{StaticResource Primary}" Click="OnSaveKey" Margin="8,0,0,0"/>
@@ -24,7 +24,7 @@
                         <Button DockPanel.Dock="Right" x:Name="FindButton" Content="{l:T Ru='Найти', En='Find'}" Style="{StaticResource Primary}" Click="OnFind" Margin="8,0,0,0" IsDefault="True"/>
                         <TextBox x:Name="Query" ToolTip="{l:T Ru='SteamID64, ссылка на профиль или его короткое имя', En='SteamID64, profile link or its custom name'}"/>
                     </DockPanel>
-                    <TextBlock x:Name="SearchState" Style="{StaticResource SubText}" Margin="0,6,0,0"
+                    <TextBlock x:Name="SearchState" Style="{StaticResource SubText}" Margin="0,8,0,0"
                                Text="{l:T Ru='Введите SteamID64, ссылку на профиль Steam или его короткое имя.', En='Enter a SteamID64, a Steam profile link or its custom name.'}"/>
                     <WrapPanel x:Name="Recent" Margin="0,8,0,0"/>
                 </StackPanel>

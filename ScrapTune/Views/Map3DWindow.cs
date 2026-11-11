@@ -23,7 +23,7 @@ public sealed class Map3DWindow : Window
     readonly PerspectiveCamera _camera = new() { FieldOfView = 70, NearPlaneDistance = 2, FarPlaneDistance = 20000, UpDirection = new Vector3D(0, 1, 0) };
     readonly ModelVisual3D _terrainVisual = new(), _markerVisual = new();
     readonly Canvas _labels = new() { IsHitTestVisible = false };
-    readonly TextBlock _status = new() { Margin = new Thickness(0, 6, 0, 0) };
+    readonly TextBlock _status = new() { Margin = new Thickness(0, 8, 0, 0) };
     readonly Slider _exaggeration = new() { Minimum = 1, Maximum = 4, Value = 1.5, Width = 140, VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("Высота рельефа", "Terrain height") };
     readonly HashSet<Key> _keys = new();
     readonly List<(Point3D At, string Text, Brush Brush)> _labelPoints = new();
@@ -81,7 +81,7 @@ public sealed class Map3DWindow : Window
         bar.Children.Add(_exaggeration);
         var top = new Border
         {
-            Background = (Brush)FindResource("Panel"), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(16, 10, 16, 10),
+            Background = (Brush)FindResource("Panel"), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(0, 0, 0, 2), Padding = new Thickness(16, 12, 16, 12),
             Child = new StackPanel
             {
                 Children =
@@ -358,7 +358,7 @@ public sealed class Map3DWindow : Window
             if (sx < -100 || sx > w + 100 || sy < -30 || sy > h + 30) continue;
             var label = new Border
             {
-                Background = new SolidColorBrush(Color.FromArgb(0xB0, 0x05, 0x08, 0x12)), CornerRadius = new CornerRadius(4), Padding = new Thickness(5, 1, 5, 1),
+                Background = new SolidColorBrush(Color.FromArgb(0xB0, 0x05, 0x08, 0x12)), CornerRadius = new CornerRadius(4), Padding = new Thickness(4, 2, 4, 2),
                 Child = new TextBlock { Text = text, Foreground = brush, FontSize = 12, FontWeight = FontWeights.SemiBold },
             };
             Canvas.SetLeft(label, sx + 4);

@@ -45,8 +45,8 @@ public partial class MapWindow : Window
         SourceInitialized += (_, _) => Dialogs.DarkTitleBar(this);
         foreach (var (title, color) in Kinds)
         {
-            Legend.Children.Add(new Ellipse { Width = 9, Height = 9, Fill = new SolidColorBrush(color), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center });
-            Legend.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("SubText"), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center });
+            Legend.Children.Add(new Ellipse { Width = 9, Height = 9, Fill = new SolidColorBrush(color), Margin = new Thickness(0, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center });
+            Legend.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("SubText"), Margin = new Thickness(0, 0, 16, 0), VerticalAlignment = VerticalAlignment.Center });
         }
 
         _redraw.Tick += (_, _) => { _redraw.Stop(); Draw(); };

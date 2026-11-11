@@ -5,10 +5,10 @@
         <StackPanel>
             <Border Style="{StaticResource CardBox}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,10"
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,12"
                                Text="{l:T Ru='Коды камер видеонаблюдения на монументах. Нажмите на код — он скопируется, вставьте его в компьютерную станцию (Ctrl+V). Коды иногда меняются в обновлениях: если какой-то не подошёл, добавьте актуальный ниже.', En='Security camera codes at monuments. Click a code to copy it, then paste it into a computer station (Ctrl+V). Codes sometimes change with updates: if one does not work, add the current one below.'}"/>
                     <TextBox x:Name="Search" TextChanged="OnSearch" ToolTip="{l:T Ru='Поиск по монументу или коду', En='Search by monument or code'}"/>
-                    <TextBlock x:Name="Copied" Style="{StaticResource SubText}" Foreground="{StaticResource Good}" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="Copied" Style="{StaticResource SubText}" Foreground="{StaticResource Good}" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
             <ItemsControl x:Name="Groups">
@@ -26,7 +26,7 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Button Content="{Binding Code}" Tag="{Binding}" Click="OnCopy" MouseRightButtonUp="OnRemove"
-                                                    FontFamily="Consolas" Margin="0,0,6,6" Padding="10,5"/>
+                                                    FontFamily="{StaticResource Mono}" Margin="0,0,8,8" Padding="12,4"/>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
