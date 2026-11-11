@@ -1,0 +1,90 @@
+<UserControl x:Class="ScrapTune.Views.OptimizationView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Vis"/>
+    </UserControl.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{l:T Ru='Откатить…', En='Roll back…'}" Click="OnRollback"/>
+                    <Button Content="{l:T Ru='Отметить рекомендуемые', En='Tick recommended'}" Click="OnSelectRecommended"/>
+                    <Button x:Name="ApplyButton" Content="{l:T Ru='Применить выбранные', En='Apply selected'}" Style="{StaticResource Primary}" Click="OnApply" Margin="0"/>
+                </StackPanel>
+                <TextBlock x:Name="Status" Style="{StaticResource SubText}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+            <StackPanel>
+                <Border x:Name="AdminBanner" Style="{StaticResource Banner}" Visibility="Collapsed">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{l:T Ru='Перезапустить от администратора', En='Restart as administrator'}" Style="{StaticResource Primary}" Click="OnElevate" Margin="0"/>
+                        <TextBlock VerticalAlignment="Center" Text="{l:T Ru='Программа запущена без прав администратора: твики Windows и датчики температуры CPU работать не будут.', En='The program is running without administrator rights: Windows tweaks and CPU temperature sensors will not work.'}"/>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" Content="{l:T Ru='Проверить', En='Check'}" Click="OnCheckHealth" Margin="0"/>
+                            <StackPanel>
+                                <TextBlock Text="{l:T Ru='Мониторинг', En='Monitoring'}" Style="{StaticResource H2}"/>
+                                <TextBlock Text="{l:T Ru='Температуры, память и диски. Температуры честнее смотреть под нагрузкой — когда запущена игра.', En='Temperatures, memory and disks. Temperatures are fairest under load, while the game is running.'}" Style="{StaticResource SubText}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <ItemsControl x:Name="Health">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,6,0,0">
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Mark}" Foreground="{Binding Brush}" FontFamily="{StaticResource Icons}" FontSize="15" Width="26" Margin="0,1,0,0"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"/>
+                                            <TextBlock Text="{Binding Text}" Style="{StaticResource SubText}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{l:T Ru='Твики Windows', En='Windows tweaks'}" Style="{StaticResource H2}" Margin="0,6,0,4"/>
+                <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,10"
+                           Text="{l:T Ru='Отметьте нужное и нажмите «Применить выбранные». Перед изменениями сохраняется резервная копия — вернуть всё можно кнопкой «Откатить».', En='Tick what you need and press “Apply selected”. A backup is saved before the changes, and you can undo everything with “Roll back”.'}"/>
+                <ItemsControl x:Name="Tweaks">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBox}">
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Top" Margin="16,2,0,0"
+                                              IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding CanApply}"/>
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource H2}" Margin="0,0,10,0"/>
+                                            <Border Background="{StaticResource AccentSoft}" CornerRadius="4" Padding="6,1" Margin="0,0,6,0"
+                                                    Visibility="{Binding Recommended, Converter={StaticResource Vis}}">
+                                                <TextBlock Text="{l:T Ru='рекомендуем', En='recommended'}" FontSize="11" Foreground="{StaticResource Accent}"/>
+                                            </Border>
+                                            <Border Background="{StaticResource CardHover}" CornerRadius="4" Padding="6,1"
+                                                    Visibility="{Binding NeedsReboot, Converter={StaticResource Vis}}">
+                                                <TextBlock Text="{l:T Ru='нужна перезагрузка', En='restart needed'}" FontSize="11" Foreground="{StaticResource Sub}"/>
+                                            </Border>
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding Benefit}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding Details}" Style="{StaticResource SubText}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding Warning}" Foreground="{StaticResource Bad}" FontSize="12" Margin="0,4,0,0"
+                                                   Visibility="{Binding HasWarning, Converter={StaticResource Vis}}"/>
+                                        <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

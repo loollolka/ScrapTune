@@ -1,0 +1,57 @@
+<UserControl x:Class="ScrapTune.Views.BackupView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,0,8,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="0,0,10,0">
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Точки восстановления', En='Restore points'}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,12"
+                               Text="{l:T Ru='Точка сохраняет сразу всё, что умеет менять ScrapTune: настройки игры (client.cfg), бинды (keys.cfg), параметры запуска Steam и системные настройки Windows. Создайте точку перед экспериментами — если что-то пойдёт не так, откатитесь к ней одной кнопкой.', En='A point saves everything ScrapTune can change at once: game settings (client.cfg), binds (keys.cfg), Steam launch options and Windows system settings. Create a point before experimenting: if something goes wrong, roll back to it with one button.'}"/>
+                    <WrapPanel>
+                        <Button x:Name="CreateButton" Content="{l:T Ru='Создать точку восстановления', En='Create restore point'}" Style="{StaticResource Primary}" Click="OnCreate" Margin="0,0,8,0"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="Status" Style="{StaticResource SubText}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}" Margin="0">
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <Button x:Name="RestoreButton" Content="{l:T Ru='Откатить к этой точке', En='Roll back to this point'}" Style="{StaticResource Primary}" Click="OnRestore" Margin="0,0,8,6"/>
+                        <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnRename" Margin="0,0,8,6"/>
+                        <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnDelete" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                    <ListBox x:Name="Points" SelectionChanged="OnSelect">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,2">
+                                    <TextBlock Text="{Binding Title}"/>
+                                    <TextBlock Text="{Binding Contents}" Style="{StaticResource SubText}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+
+        <Border Grid.Column="1" Style="{StaticResource CardBox}" Margin="0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <TextBlock Text="{l:T Ru='Что изменится при откате', En='What the rollback will change'}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{l:T Ru='Сравнение выбранной точки с тем, что стоит сейчас. Откатится только то, что отличается.', En='The selected point compared with what is set now. Only the differences are rolled back.'}" Style="{StaticResource SubText}"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="DiffText" Style="{StaticResource SubText}" FontFamily="Consolas" FontSize="12"
+                               Text="{l:T Ru='Выберите точку слева.', En='Pick a point on the left.'}"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

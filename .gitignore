@@ -1,0 +1,15 @@
+# build output
+bin/
+obj/
+dist/
+*.user
+.vs/
+
+# never commit personal data or keys
+rustplus.config.json
+settings.json
+rustplus.json
+tracking.json
+*.pfx
+*.snk
+.env

@@ -1,0 +1,130 @@
+<UserControl x:Class="ScrapTune.Views.SettingsView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,16">
+        <StackPanel>
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Папка с игрой', En='Game folder'}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="RustPath" FontFamily="Consolas" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="RustProblem" Style="{StaticResource SubText}" Foreground="{StaticResource Bad}"/>
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button Content="{l:T Ru='Найти через Steam', En='Find through Steam'}" Click="OnDetect"/>
+                        <Button Content="{l:T Ru='Выбрать папку…', En='Pick folder…'}" Click="OnBrowse"/>
+                        <Button Content="{l:T Ru='Открыть', En='Open'}" Click="OnOpenRust"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Параметры запуска Steam', En='Steam launch options'}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8" Text="{l:T Ru='То же, что «Свойства → Параметры запуска» у Rust в Steam. Для сохранения Steam должен быть закрыт.', En='The same as “Properties → Launch options” for Rust in Steam. Steam must be closed to save.'}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{l:T Ru='Сохранить', En='Save'}" Click="OnSaveLaunch" Margin="8,0,0,0"/>
+                        <TextBox x:Name="LaunchOptions" FontFamily="Consolas"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardBox}" Margin="0,0,5,10">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Конфиги настроек', En='Settings configs'}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T Ru='Снимки client.cfg: графика и твики.', En='Snapshots of client.cfg: graphics and tweaks.'}" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
+                        <ListBox x:Name="SettingsProfiles" Height="140"/>
+                        <WrapPanel Margin="0,8,0,0" Tag="settings">
+                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,6,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardBox}" Margin="5,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Конфиги биндов', En='Bind configs'}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T Ru='Снимки keys.cfg: управление в игре.', En='Snapshots of keys.cfg: in-game controls.'}" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
+                        <ListBox x:Name="BindsProfiles" Height="140"/>
+                        <WrapPanel Margin="0,8,0,0" Tag="binds">
+                            <Button Content="{l:T Ru='Сохранить текущие…', En='Save current…'}" Click="OnProfileSave" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnProfileApply" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Дублировать', En='Duplicate'}" Click="OnProfileDuplicate" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Переименовать', En='Rename'}" Click="OnProfileRename" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Экспорт…', En='Export…'}" Click="OnProfileExport" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Импорт…', En='Import…'}" Click="OnProfileImport" Margin="0,0,6,6"/>
+                            <Button Content="{l:T Ru='Удалить', En='Delete'}" Click="OnProfileDelete" Margin="0,0,6,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Резервные копии', En='Backups'}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8"
+                               Text="{l:T Ru='Перед каждой записью программа сохраняет копию файла (последние 60). Выберите версию и восстановите её.', En='Before each write the program saves a copy of the file (the last 60). Pick a version and restore it.'}"/>
+                    <WrapPanel Margin="0,0,0,8">
+                        <RadioButton x:Name="BackupClient" Content="client.cfg" Style="{StaticResource Segment}" GroupName="bk" IsChecked="True" Checked="OnBackupKind"/>
+                        <RadioButton x:Name="BackupKeys" Content="keys.cfg" Style="{StaticResource Segment}" GroupName="bk" Checked="OnBackupKind"/>
+                    </WrapPanel>
+                    <ListBox x:Name="Backups" Height="150" DisplayMemberPath="Title"/>
+                    <Button Content="{l:T Ru='Восстановить выбранную', En='Restore selected'}" Click="OnRestoreBackup" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Язык · Language" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <WrapPanel>
+                        <RadioButton x:Name="LangAuto" GroupName="lang" Style="{StaticResource Segment}" Content="{l:T Ru='Как в Windows', En='Same as Windows'}" Click="OnLanguage" Margin="0,0,6,0"/>
+                        <RadioButton x:Name="LangRu" GroupName="lang" Style="{StaticResource Segment}" Content="Русский" Click="OnLanguage" Margin="0,0,6,0"/>
+                        <RadioButton x:Name="LangEn" GroupName="lang" Style="{StaticResource Segment}" Content="English" Click="OnLanguage"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="LangHint" Style="{StaticResource SubText}" Margin="0,8,0,0"
+                               Text="{l:T Ru='Язык сменится после перезапуска ScrapTune. Даты и время всегда показываются так, как настроено в Windows.', En='The language changes after ScrapTune restarts. Dates and times always follow your Windows settings.'}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Фоновая работа', En='Background work'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <CheckBox x:Name="TrayToggle" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="OnBackgroundToggle"/>
+                        <StackPanel>
+                            <TextBlock Text="{l:T Ru='Сворачивать в трей при закрытии', En='Minimize to tray on close'}"/>
+                            <TextBlock Style="{StaticResource SubText}" Text="{l:T Ru='Окно закрывается, а слежка, вайпы и Rust+ продолжают работать. Выйти совсем — через значок у часов.', En='The window closes, but tracking, wipes and Rust+ keep working. To quit completely, use the icon next to the clock.'}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <CheckBox x:Name="NotifyToggle" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="OnBackgroundToggle"/>
+                        <StackPanel>
+                            <TextBlock Text="{l:T Ru='Уведомления Windows', En='Windows notifications'}"/>
+                            <TextBlock Style="{StaticResource SubText}" Text="{l:T Ru='Всплывающие уведомления о слежке, вайпах и событиях Rust+.', En='Pop-up notifications about tracking, wipes and Rust+ events.'}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Button Content="{l:T Ru='Показать тестовое уведомление', En='Show a test notification'}" Click="OnTestNotify" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='О программе', En='About'}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="About" Style="{StaticResource SubText}" Margin="0,4,0,8"/>
+                    <WrapPanel>
+                        <Button Content="{l:T Ru='Папка с данными', En='Data folder'}" Click="OnOpenData"/>
+                        <Button Content="{l:T Ru='Логи', En='Logs'}" Click="OnOpenLogs"/>
+                        <Button Content="{l:T Ru='Сбросить ключ Steam API', En='Reset the Steam API key'}" Click="OnResetKey"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

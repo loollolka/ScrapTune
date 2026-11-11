@@ -1,0 +1,78 @@
+<UserControl x:Class="ScrapTune.Views.TrackingView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,0,8,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="0,0,10,0">
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Добавить в слежку', En='Add to tracking'}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8"
+                               Text="{l:T Ru='Ссылки на профили Steam или SteamID — по одной в строке. Можно вставить сразу весь клан.', En='Steam profile links or SteamIDs, one per line. You can paste a whole clan at once.'}"/>
+                    <TextBox x:Name="Input" AcceptsReturn="True" Height="70" VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,8,0,4" TextWrapping="Wrap"
+                               Text="{l:T Ru='Подпись для этих игроков (необязательно), например название клана или «Соседи». В списке они будут под этим заголовком, а в уведомлениях — с этой пометкой.', En='A label for these players (optional), for example a clan name or “Neighbors”. In the list they appear under this heading, and notifications carry this label.'}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" x:Name="AddButton" Content="{l:T Ru='Добавить', En='Add'}" Style="{StaticResource Primary}" Click="OnAdd" Margin="8,0,0,0"/>
+                        <TextBox x:Name="GroupBox" ToolTip="{l:T Ru='Название клана или группы (необязательно)', En='Clan or group name (optional)'}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="Status" Style="{StaticResource SubText}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}" Margin="0" Padding="8">
+                <ListBox x:Name="Players">
+                    <ListBox.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="6,10,0,4"/>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListBox.GroupStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="2">
+                                <Image DockPanel.Dock="Left" Source="{Binding Avatar, TargetNullValue={x:Null}}" Width="36" Height="36" Margin="0,0,10,0"/>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Notify}" Click="OnNotifyToggle" ToolTip="{l:T Ru='Уведомления об этом игроке', En='Notifications about this player'}" Margin="8,0"/>
+                                    <Button Content="{l:T Ru='Статистика', En='Statistics'}" Click="OnStats" Tag="{Binding}" Padding="10,5" Margin="4,0"/>
+                                    <Button Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemove" Tag="{Binding}" Padding="8,5" Margin="4,0,0,0" ToolTip="{l:T Ru='Убрать из слежки', En='Stop tracking'}"/>
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text="{Binding Status}" Style="{StaticResource SubText}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Уведомлять, когда игрок', En='Notify when the player'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="OnRust" Content="{l:T Ru='запускает или закрывает Rust', En='starts or closes Rust'}" Foreground="{StaticResource Text}" Margin="0,0,0,6" Click="OnEventToggle"/>
+                    <CheckBox x:Name="OnServer" Content="{l:T Ru='заходит, выходит или меняет сервер', En='joins, leaves or changes server'}" Foreground="{StaticResource Text}" Margin="0,0,0,6" Click="OnEventToggle"/>
+                    <CheckBox x:Name="OnName" Content="{l:T Ru='меняет ник', En='changes name'}" Foreground="{StaticResource Text}" Margin="0,0,0,6" Click="OnEventToggle"/>
+                    <CheckBox x:Name="OnSteam" Content="{l:T Ru='заходит в Steam или выходит', En='comes online or goes offline in Steam'}" Foreground="{StaticResource Text}" Margin="0,0,0,6" Click="OnEventToggle"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,6,0,0"
+                               Text="{l:T Ru='Проверка раз в минуту, пока ScrapTune открыт или свёрнут в трей. Сервер виден, только если у игрока открыт профиль и «Детали игр» в Steam.', En='Checks once a minute while ScrapTune is open or in the tray. The server is visible only if the player\'s profile and “Game details” are public in Steam.'}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBox}" Margin="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{l:T Ru='Журнал', En='Log'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <ListBox x:Name="Journal" DisplayMemberPath="Line" FontSize="12"/>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</UserControl>

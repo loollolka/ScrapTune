@@ -1,0 +1,91 @@
+<UserControl x:Class="ScrapTune.Views.GraphicsView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                CornerRadius="10" Padding="14,10" Margin="0,8,8,16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{l:T Ru='Отменить', En='Undo'}" Click="OnReset"/>
+                    <Button Content="{l:T Ru='Применить', En='Apply'}" Style="{StaticResource Primary}" Click="OnApply" Margin="0"/>
+                </StackPanel>
+                <TextBlock x:Name="Status" Style="{StaticResource SubText}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+            <StackPanel>
+                <Border x:Name="Problem" Style="{StaticResource Banner}" Visibility="Collapsed">
+                    <TextBlock x:Name="ProblemText"/>
+                </Border>
+
+                <TextBlock Text="{l:T Ru='Пресеты', En='Presets'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                <ItemsControl x:Name="Presets" Margin="0,0,0,10">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Click="OnPreset" Tag="{Binding}" HorizontalContentAlignment="Stretch" Padding="14,12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource H2}"/>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl x:Name="Options">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBox}">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentText}" Style="{StaticResource SubText}"/>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource SubText}" Margin="0,2,0,10"/>
+                                    <ItemsControl ItemsSource="{Binding Levels}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <RadioButton Style="{StaticResource Segment}" Content="{Binding Name}" GroupName="{Binding Group}"
+                                                             IsChecked="{Binding IsChecked, Mode=TwoWay}" ToolTip="{Binding Values}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Все параметры client.cfg', En='All client.cfg settings'}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                                   Text="{l:T Ru='Полный список настроек игры. Меняйте значение прямо в таблице — изменённые строки сохранятся по кнопке «Применить».', En='The full list of game settings. Change a value right in the table; changed rows are saved with the “Apply” button.'}"/>
+                        <TextBox x:Name="Search" TextChanged="OnSearch" Margin="0,0,0,8" ToolTip="{l:T Ru='Поиск по названию параметра', En='Search by setting name'}"/>
+                        <ListBox x:Name="AllCvars" Height="360" VirtualizingPanel.IsVirtualizing="True">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel>
+                                        <TextBox DockPanel.Dock="Right" Width="220" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Padding="6,3"/>
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontFamily="Consolas"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

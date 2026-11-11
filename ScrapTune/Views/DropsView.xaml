@@ -1,0 +1,93 @@
+<UserControl x:Class="ScrapTune.Views.DropsView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid Margin="0,0,8,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
+            <StackPanel>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="1. Twitch" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="LoginState" Style="{StaticResource SubText}" Margin="0,2,0,10" Text="{l:T Ru='Проверяем вход…', En='Checking sign-in…'}"/>
+                        <WrapPanel>
+                            <Button x:Name="LoginButton" Content="{l:T Ru='Войти в Twitch', En='Sign in to Twitch'}" Style="{StaticResource Primary}" Click="OnLogin" Margin="0,0,8,6"/>
+                            <Button x:Name="LogoutButton" Content="{l:T Ru='Выйти', En='Sign out'}" Click="OnLogout" Margin="0,0,0,6" Visibility="Collapsed"/>
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,6,0,0"
+                                   Text="{l:T Ru='Вход идёт на официальной странице twitch.tv внутри программы. Пароль и сессия остаются только на вашем ПК.', En='You sign in on the official twitch.tv page inside the program. The password and session stay only on your PC.'}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='2. Привязка к Rust', En='2. Link to Rust'}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                                   Text="{l:T Ru='Один раз свяжите Twitch и Steam на официальном сайте Facepunch — иначе награды не попадут в игру. Откроется в вашем браузере.', En='Link Twitch and Steam once on the official Facepunch site, or the rewards will not reach the game. It opens in your browser.'}"/>
+                        <Button Content="{l:T Ru='Открыть twitch.facepunch.com', En='Open twitch.facepunch.com'}" Click="OnLink" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='3. Автосбор', En='3. Auto collect'}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,10"
+                                   Text="{l:T Ru='Программа сама включает стрим Rust с дропами (без звука, в минимальном качестве), переключается, когда он заканчивается, и забирает готовые награды.', En='The program turns on a Rust stream with drops by itself (muted, at the lowest quality), switches when it ends, and claims finished rewards.'}"/>
+                        <CheckBox x:Name="UseFacepunch" Content="{l:T Ru='Стримеры текущего раунда и любые стримы Rust с дропами', En='Streamers of the current round and any Rust streams with drops'}" Foreground="{StaticResource Text}" Margin="0,0,0,8" Checked="OnModeChanged" Unchecked="OnModeChanged"/>
+                        <TextBlock Text="{l:T Ru='Свои каналы (по одному в строке, смотрятся первыми)', En='Your own channels (one per line, watched first)'}" Style="{StaticResource SubText}"/>
+                        <TextBox x:Name="Channels" AcceptsReturn="True" Height="70" Margin="0,4,0,10" VerticalScrollBarVisibility="Auto" LostFocus="OnModeChanged"/>
+                        <WrapPanel>
+                            <Button x:Name="StartButton" Content="{l:T Ru='Начать сбор', En='Start collecting'}" Style="{StaticResource Primary}" Click="OnStart" Margin="0,0,8,6"/>
+                            <Button x:Name="StopButton" Content="{l:T Ru='Остановить', En='Stop'}" Click="OnStop" Margin="0,0,8,6" Visibility="Collapsed"/>
+                            <Button Content="{l:T Ru='Проверить инвентарь', En='Check inventory'}" Click="OnInventory" Margin="0,0,0,6"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="State" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Прогресс', En='Progress'}" Style="{StaticResource H2}"/>
+                        <ItemsControl x:Name="ProgressList" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Percent, StringFormat={}{0:0}%}" Style="{StaticResource SubText}"/>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DockPanel>
+                                        <ProgressBar Value="{Binding Percent}" Maximum="100" Height="5" Margin="0,4,0,0"
+                                                     Foreground="{StaticResource Accent}" Background="{StaticResource CardHover}" BorderThickness="0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="ProgressEmpty" Style="{StaticResource SubText}" Text="{l:T Ru='Нажмите «Проверить инвентарь» или начните сбор.', En='Press “Check inventory” or start collecting.'}"/>
+                        <TextBlock Text="{l:T Ru='Журнал', En='Log'}" Style="{StaticResource SubText}" Margin="0,10,0,4"/>
+                        <TextBlock x:Name="LogText" Style="{StaticResource SubText}" FontFamily="Consolas" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Column="1" Style="{StaticResource CardBox}" Padding="0" Margin="0">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="14,10">
+                    <Button DockPanel.Dock="Right" Content="{l:T Ru='Обновить', En='Refresh'}" Click="OnReloadRound" Margin="0"/>
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Текущий раунд дропов', En='Current drops round'}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T Ru='Официальная страница Facepunch: награды раунда, сроки и стримеры.', En='The official Facepunch page: round rewards, dates and streamers.'}" Style="{StaticResource SubText}"/>
+                    </StackPanel>
+                </DockPanel>
+                <Grid>
+                    <TextBlock x:Name="RoundError" Style="{StaticResource SubText}" Margin="14" Visibility="Collapsed"/>
+                    <wv2:WebView2 x:Name="RoundPage"/>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

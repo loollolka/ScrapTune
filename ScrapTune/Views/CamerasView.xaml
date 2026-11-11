@@ -1,0 +1,51 @@
+<UserControl x:Class="ScrapTune.Views.CamerasView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,16">
+        <StackPanel>
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,0,0,10"
+                               Text="{l:T Ru='Коды камер видеонаблюдения на монументах. Нажмите на код — он скопируется, вставьте его в компьютерную станцию (Ctrl+V). Коды иногда меняются в обновлениях: если какой-то не подошёл, добавьте актуальный ниже.', En='Security camera codes at monuments. Click a code to copy it, then paste it into a computer station (Ctrl+V). Codes sometimes change with updates: if one does not work, add the current one below.'}"/>
+                    <TextBox x:Name="Search" TextChanged="OnSearch" ToolTip="{l:T Ru='Поиск по монументу или коду', En='Search by monument or code'}"/>
+                    <TextBlock x:Name="Copied" Style="{StaticResource SubText}" Foreground="{StaticResource Good}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+            <ItemsControl x:Name="Groups">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBox}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Key}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                                <ItemsControl ItemsSource="{Binding}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Content="{Binding Code}" Tag="{Binding}" Click="OnCopy" MouseRightButtonUp="OnRemove"
+                                                    FontFamily="Consolas" Margin="0,0,6,6" Padding="10,5"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ru='Свой код', En='Your own code'}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{l:T Ru='Например, камера на базе друга. Правый клик по своему коду — удалить.', En='For example, a camera at a friend\'s base. Right-click your own code to delete it.'}" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{l:T Ru='Добавить', En='Add'}" Style="{StaticResource Primary}" Click="OnAdd" Margin="8,0,0,0"/>
+                        <TextBox DockPanel.Dock="Right" x:Name="NewCode" Width="200" Margin="8,0,0,0" ToolTip="{l:T Ru='Код камеры', En='Camera code'}"/>
+                        <TextBox x:Name="NewPlace" ToolTip="{l:T Ru='Где находится (например «База Васи»)', En='Where it is (for example “Friend\'s base”)'}"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

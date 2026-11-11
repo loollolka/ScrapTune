@@ -1,0 +1,232 @@
+<UserControl x:Class="ScrapTune.Views.RustPlusView"
+             xmlns:l="clr-namespace:ScrapTune" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,0,8,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
+            <StackPanel>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Доступ Rust+', En='Rust+ access'}" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="AccessState" Margin="0,4,0,8"/>
+                        <WrapPanel>
+                            <Button x:Name="ImportButton" Content="{l:T Ru='Импортировать rustplus.config.json', En='Import rustplus.config.json'}" Style="{StaticResource Primary}" Click="OnImport" Margin="0,0,8,6"/>
+                            <Button x:Name="ForgetButton" Content="{l:T Ru='Удалить доступ', En='Remove access'}" Click="OnForget" Margin="0,0,0,6"/>
+                        </WrapPanel>
+                        <StackPanel x:Name="HowToPanel">
+                            <TextBlock x:Name="HowTo" Style="{StaticResource SubText}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                            <WrapPanel Margin="0,6,0,0">
+                                <Button Content="{l:T Ru='Скачать Node.js', En='Download Node.js'}" Style="{StaticResource Link}" Click="OnNode" Margin="0,0,16,0"/>
+                                <Button Content="{l:T Ru='Скопировать команду', En='Copy command'}" Style="{StaticResource Link}" Click="OnCopyCommand"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{l:T Ru='3D-карта', En='3D map'}" Click="OnMap3D" Margin="8,0,0,0" ToolTip="{l:T Ru='Рельеф острова в 3D, можно летать (WASD и мышь)', En='The island terrain in 3D; you can fly around (WASD and mouse)'}"/>
+                            <Button x:Name="MapButton" DockPanel.Dock="Right" Content="{l:T Ru='Карта сервера', En='Server map'}" Style="{StaticResource Primary}" Click="OnMap" Margin="0"/>
+                            <TextBlock Text="{l:T Ru='Серверы', En='Servers'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="ServerState" Style="{StaticResource SubText}" Margin="0,6,0,8"/>
+                        <ItemsControl x:Name="Servers">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveServer" Tag="{Binding}" Padding="8,5" ToolTip="{l:T Ru='Убрать сервер', En='Remove server'}"/>
+                                        <RadioButton GroupName="active" Style="{StaticResource Segment}" Content="{Binding Title}" Tag="{Binding}"
+                                                     Checked="OnActiveServer" Loaded="OnServerLoaded" Margin="0,0,8,0"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Устройства', En='Devices'}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8"
+                                   Text="{l:T Ru='В игре посмотрите на смарт-переключатель, смарт-сигнализацию или монитор хранилища, удерживайте E → «Привязать». Монитор на шкафу показывает апкип, на ящике — что внутри.', En='In game, look at a smart switch, smart alarm or storage monitor, hold E → “Pair”. A monitor on a cupboard shows upkeep; on a box, what is inside.'}"/>
+                        <ItemsControl x:Name="Devices">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IsOn, Mode=OneWay}" Click="OnSwitch" Tag="{Binding}"
+                                                  Visibility="{Binding SwitchVisibility}" VerticalAlignment="Center"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}"/>
+                                            <TextBlock Text="{Binding Kind}" Style="{StaticResource SubText}"/>
+                                            <TextBlock Text="{Binding Contents}" Style="{StaticResource SubText}" Visibility="{Binding ContentsVisibility}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,4,0,0"
+                                   Text="{l:T Ru='В чате: «!свет» — переключить, «!вкл свет» / «!выкл свет» (или «!on» / «!off»). «!апкип» (!upkeep) — апкип шкафов, «!имя монитора» — что в ящике.', En='In chat: “!light” toggles, “!on light” / “!off light”. “!upkeep” shows cupboard upkeep, “!monitor name” shows what is in the box.'}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button x:Name="AddCommandButton" DockPanel.Dock="Right" Content="{l:T Ru='Добавить команду', En='Add command'}" Style="{StaticResource Primary}" Click="OnAddCommand" Margin="0"/>
+                            <TextBlock Text="{l:T Ru='Свои команды', En='Custom commands'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="CommandsHint" Style="{StaticResource SubText}" Margin="0,6,0,10"/>
+                        <ItemsControl x:Name="CommandsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveCommand" Tag="{Binding Command}"
+                                                Padding="8,5" Margin="6,0,0,0" ToolTip="{l:T Ru='Удалить команду', En='Delete command'}" VerticalAlignment="Center"/>
+                                        <Button DockPanel.Dock="Right" Content="&#xE70F;" FontFamily="{StaticResource Icons}" Click="OnEditCommand" Tag="{Binding Command}"
+                                                Padding="8,5" Margin="0" ToolTip="{l:T Ru='Изменить', En='Edit'}" VerticalAlignment="Center"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                                            <TextBlock Text="{Binding Details}" Style="{StaticResource SubText}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,4,0,0"
+                                   x:Name="BuiltInHint"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button x:Name="AddRuleButton" DockPanel.Dock="Right" Content="{l:T Ru='Добавить правило', En='Add rule'}" Style="{StaticResource Primary}" Click="OnAddRule" Margin="0"/>
+                            <TextBlock Text="{l:T Ru='Автоматика', En='Automation'}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="RulesHint" Style="{StaticResource SubText}" Margin="0,6,0,10"/>
+                        <ItemsControl x:Name="RulesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Content="&#xE74D;" FontFamily="{StaticResource Icons}" Click="OnRemoveRule" Tag="{Binding Rule}"
+                                                Padding="8,5" Margin="6,0,0,0" ToolTip="{l:T Ru='Удалить правило', En='Delete rule'}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Text}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Торговые автоматы', En='Vending machines'}" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="ShopsState" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{l:T Ru='Найти', En='Find'}" Click="OnShopSearch" Margin="8,0,0,0" IsDefault="False"/>
+                            <TextBox x:Name="ShopQuery" KeyDown="OnShopKey" ToolTip="{l:T Ru='Например: калаш, сера, m249, Assault Rifle', En='For example: ak, sulfur, m249, Assault Rifle'}"/>
+                        </DockPanel>
+                        <ItemsControl x:Name="ShopResults" Margin="0,10,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Text}" Margin="0,0,0,5"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Команда', En='Command'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                        <ItemsControl x:Name="Team">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Content="{Binding RoleText}" Tag="{Binding}" Click="OnRole" IsEnabled="{Binding CanChange}"
+                                                Padding="10,4" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{l:T Ru='Роль в командах чата: нажмите, чтобы сменить', En='Role for chat commands: click to change'}"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}"/>
+                                            <TextBlock Text="{Binding Status}" Style="{StaticResource SubText}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="RolesHint" Style="{StaticResource SubText}" Margin="0,2,0,0"
+                                   Text="{l:T Ru='Роль решает, какие команды чата доступны: модератор — !mute/!unmute, админ — ещё !remove, !rename, !pair, !takeleader. !prefix, !lang и !leader — только вы.', En='The role decides which chat commands are available: moderator gets !mute/!unmute, admin also gets !remove, !rename, !pair, !takeleader. !prefix, !lang and !leader are only for you.'}"/>
+                        <TextBlock x:Name="TeamEmpty" Style="{StaticResource SubText}" Text="{l:T Ru='Появится после подключения к серверу.', En='Appears after connecting to a server.'}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Командный чат', En='Team chat'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                        <ScrollViewer x:Name="ChatScroll" MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="ChatList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,6,8">
+                                            <TextBlock Text="{Binding Header}" Style="{StaticResource SubText}"/>
+                                            <TextBlock Text="{Binding Message}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <TextBlock x:Name="ChatEmpty" Style="{StaticResource SubText}" Text="{l:T Ru='Сообщения появятся после подключения к серверу.', En='Messages appear after connecting to a server.'}"/>
+                        <DockPanel Margin="0,8,0,0">
+                            <Button x:Name="ChatSend" DockPanel.Dock="Right" Content="&#xE724;" FontFamily="{StaticResource Icons}" Click="OnChatSend" Margin="8,0,0,0" ToolTip="{l:T Ru='Отправить', En='Send'}"/>
+                            <TextBox x:Name="ChatInput" KeyDown="OnChatKey" MaxLength="128" ToolTip="{l:T Ru='Сообщение команде (от вашего имени)', En='Message to the team (in your name)'}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Уведомления', En='Notifications'}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,8" Text="{l:T Ru='Куда сообщать о каждом событии: в Windows, в командный чат игры или туда и туда.', En='Where to report each event: to Windows, to the in-game team chat, or both.'}"/>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="64"/>
+                                <ColumnDefinition Width="56"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" Text="Windows" Style="{StaticResource SubText}" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="{l:T Ru='Чат Rust', En='Rust chat'}" Style="{StaticResource SubText}" HorizontalAlignment="Center"/>
+                        </Grid>
+                        <StackPanel x:Name="RouteRows"/>
+                        <DockPanel Margin="0,10,0,0">
+                            <TextBlock Text="{l:T Ru='ч', En='h'}" Style="{StaticResource SubText}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                            <TextBox x:Name="UpkeepHours" DockPanel.Dock="Right" Width="48" LostFocus="OnUpkeepHours" KeyDown="OnUpkeepKey"/>
+                            <TextBlock Text="{l:T Ru='Апкип: предупреждать, когда осталось меньше', En='Upkeep: warn when less than this is left'}" Style="{StaticResource SubText}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <CheckBox x:Name="NChat" Content="{l:T Ru='Отвечать на команды в командном чате', En='Reply to commands in team chat'}" Margin="0,12,0,0" Click="OnChatCommandsFlag"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ru='Журнал', En='Log'}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                        <ItemsControl x:Name="JournalList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource SubText}" Margin="0,0,0,3"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
