@@ -42,9 +42,9 @@ public static partial class RustPlusService
     static List<Shop> _shops = new();
     static readonly List<ChatLine> Chat = new();
 
-    static readonly HashSet<uint> SeenCh47 = new(), SeenExplosions = new();
+    static readonly HashSet<ulong> SeenCh47 = new(), SeenExplosions = new();
     // Cargo and heli currently on the map; «Exact» is false for ones already there when ScrapTune connected.
-    static readonly Dictionary<uint, MapThing> Cargo = new(), Heli = new();
+    static readonly Dictionary<ulong, MapThing> Cargo = new(), Heli = new();
     static DateTime? _cargoGone, _heliGone;
     static (float X, float Y)? _heliLastPos;
     static readonly List<RigEvent> Rigs = new();
@@ -156,7 +156,7 @@ public static partial class RustPlusService
     static double Distance(float ax, float ay, float bx, float by) => Math.Sqrt(Math.Pow(ax - bx, 2) + Math.Pow(ay - by, 2));
 
     /// <summary>Updates what is on the map now; returns what just appeared, and in <paramref name="left"/> what disappeared.</summary>
-    static List<MapThing> Track(Dictionary<uint, MapThing> known, List<AppMarker> current, bool first, DateTime now, out List<MapThing> left)
+    static List<MapThing> Track(Dictionary<ulong, MapThing> known, List<AppMarker> current, bool first, DateTime now, out List<MapThing> left)
     {
         var appeared = new List<MapThing>();
         left = new List<MapThing>();

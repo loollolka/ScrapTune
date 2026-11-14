@@ -15,10 +15,10 @@ public sealed class PairedServer
     public ulong PlayerId { get; set; }
     public string? TokenProtected { get; set; }
     public DateTime Paired { get; set; } = DateTime.Now;
-    /// <summary>False when the pairing message came without an address: Rust+ on the server was not running.</summary>
+    /// <summary>Old-style pairing with the server's own address. Since November 2026 pairings come without one.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public bool HasAddress => !string.IsNullOrWhiteSpace(Ip) && Port > 0;
-    public string Title => HasAddress ? $"{Name} ({Ip}:{Port})" : Loc.T($"{Name} (нет адреса Rust+)", $"{Name} (no Rust+ address)");
+    public string Title => HasAddress ? $"{Name} ({Ip}:{Port})" : Loc.T($"{Name} (через Facepunch)", $"{Name} (via Facepunch)");
 }
 
 public sealed class StoredItem
@@ -76,7 +76,14 @@ public sealed record RustEventInfo(RustEvent Event, string Title, bool ChatAllow
 
 public sealed class RustPlusData
 {
+    /// <summary>Push credentials, encrypted: the library's own format, or the older {androidId, securityToken} pair.</summary>
     public string? CredentialsProtected { get; set; }
+    /// <summary>
+    /// Rust+ companion login token (from the Steam login), encrypted. Since the November 2026 Rust+ change the app connects
+    /// through Facepunch's companion socket with this token instead of the server's own address. It lives 14 days.
+    /// </summary>
+    public string? AuthTokenProtected { get; set; }
+    public DateTime? AuthTokenExpiresUtc { get; set; }
     public List<PairedServer> Servers { get; set; } = new();
     public List<PairedDevice> Devices { get; set; } = new();
     public Guid? ActiveServer { get; set; }
@@ -171,13 +178,51 @@ public static partial class RustPlusService
 
     public static IReadOnlyCollection<TeamMemberState> Team { get { lock (Gate) return _team.Values.ToList(); } }
     public static bool PushConnected { get; private set; }
-    public static bool ServerConnected => _client?.IsConnected() == true;
+    public static bool ServerConnected => _client?.IsConnected == true;
     public static Guid ConnectedServer => _clientServer;
     public static string? LastError { get; private set; }
     public static DateTime? WipeUtc { get; private set; }
     public static event Action? Changed;
 
     public static bool HasCredentials => Data.CredentialsProtected != null;
+
+    /// <summary>
+    /// Facepunch's 6 August 2026 update stopped sending vending machines and event markers (cargo, patrol heli, CH47,
+    /// locked crates, travelling vendor) to Rust+: map markers now carry only the team's own players.
+    /// </summary>
+    public static string RemovedByFacepunch => Loc.T("Facepunch убрал это из Rust+ в обновлении 6 августа 2026: теперь Rust+ не передаёт магазины, карго, вертолёт, чинук и ящики ни одной программе. Видно только в самой игре.", "Facepunch removed this from Rust+ in the 6 August 2026 update: Rust+ no longer sends shops, cargo, the patrol heli, the Chinook or crates to any app. It is only visible in the game itself.");
+
+    /// <summary>Notifications that depend on the removed map markers.</summary>
+    public static bool IsRemovedByFacepunch(RustEvent e) => e is RustEvent.Cargo or RustEvent.Heli or RustEvent.OilRig or RustEvent.Explosion;
+
+    /// <summary>A Rust+ login token that has not expired yet.</summary>
+    public static bool HasAuthToken => AuthToken != null;
+    public static DateTime? AuthTokenExpiresUtc => Data.AuthTokenExpiresUtc;
+
+    static string? AuthToken =>
+        Data.AuthTokenExpiresUtc is { } exp && exp <= DateTime.UtcNow ? null : Secret.Unprotect(Data.AuthTokenProtected);
+
+    /// <summary>Saves the Rust+ login token and reads its expiry from the token itself (base64 JSON before the first dot).</summary>
+    static void StoreAuthToken(string token)
+    {
+        token = token.Trim();
+        if (token.Contains('%')) token = Uri.UnescapeDataString(token);
+        DateTime? exp = null;
+        try
+        {
+            var head = token.Split('.')[0].Replace('-', '+').Replace('_', '/');
+            head = head.PadRight(head.Length + (4 - head.Length % 4) % 4, '=');
+            using var doc = JsonDocument.Parse(Convert.FromBase64String(head));
+            if (doc.RootElement.TryGetProperty("exp", out var e) && e.TryGetInt64(out var secs))
+                exp = DateTimeOffset.FromUnixTimeSeconds(secs).UtcDateTime;
+        }
+        catch (Exception ex) { Log.Error("rust+ token expiry", ex); }
+        lock (Gate)
+        {
+            Data.AuthTokenProtected = Secret.Protect(token);
+            Data.AuthTokenExpiresUtc = exp;
+        }
+    }
 
     static ulong? MyId => Data.Servers.FirstOrDefault(s => s.Id == _clientServer)?.PlayerId;
 
@@ -221,10 +266,42 @@ public static partial class RustPlusService
         static ulong Num(JsonElement e, string name) =>
             e.TryGetProperty(name, out var v) && ulong.TryParse(v.ToString(), out var n) ? n
             : throw new InvalidDataException(Loc.T($"В файле нет поля gcm.{name}.", $"The file has no gcm.{name} field."));
-        var creds = new { androidId = Num(gcm, "androidId"), securityToken = Num(gcm, "securityToken") };
-        lock (Gate) Data.CredentialsProtected = Secret.Protect(JsonSerializer.Serialize(creds));
+        var creds = new Credentials
+        {
+            Gcm = new Gcm { AndroidId = Num(gcm, "androidId"), SecurityToken = Num(gcm, "securityToken") },
+            Fcm = fcm.TryGetProperty("fcm", out var f) && f.TryGetProperty("token", out var ft) ? new FcmToken { Token = ft.GetString() ?? "" } : null!,
+            ExpoPushToken = doc.RootElement.TryGetProperty("expo_push_token", out var expo) ? expo.GetString() ?? "" : "",
+        };
+        lock (Gate) Data.CredentialsProtected = Secret.Protect(RustPlusApi.Fcm.Registration.CredentialsStore.Serialize(creds));
+        // rustplus.js also saves the Rust+ login token: with it the app can connect through Facepunch right away.
+        if (doc.RootElement.TryGetProperty("rustplus_auth_token", out var auth) && auth.GetString() is { Length: > 0 } token)
+            StoreAuthToken(token);
         Save();
+        StopPush();
         Journal(Loc.T("Доступ Rust+ импортирован.", "Rust+ access imported."), false);
+    }
+
+    /// <summary>
+    /// Signs in to Rust+ through Steam in a browser window the library opens and drives, and gets a fresh 14-day login token.
+    /// Without saved access it also registers this PC for Rust+ notifications, so no rustplus.config.json is needed.
+    /// </summary>
+    public static async Task SignInWithSteamAsync(Action<string>? onLoginUrl = null, CancellationToken ct = default)
+    {
+        using var http = new System.Net.Http.HttpClient();
+        var registration = new RustPlusApi.Fcm.Registration.FcmRegistration(http);
+        var creds = LoadCredentials();
+        // The library needs the full push registration (FCM and Expo tokens) to tie the login to this device.
+        if (creds?.Fcm == null || string.IsNullOrEmpty(creds.ExpoPushToken))
+            creds = await registration.AcquireCredentialsAsync(ct);
+        var login = await registration.RegisterWithRustPlusAsync(creds, url => onLoginUrl?.Invoke(url), ct);
+        lock (Gate) Data.CredentialsProtected = Secret.Protect(RustPlusApi.Fcm.Registration.CredentialsStore.Serialize(creds));
+        StoreAuthToken(login.Token);
+        Save();
+        Journal(Loc.T("Вход в Rust+ через Steam выполнен.", "Signed in to Rust+ through Steam."), false);
+        StopPush();
+        Disconnect();
+        if (!NoPush) await StartPushAsync();
+        _ = ConnectActiveAsync();
     }
 
     public static void Forget()
@@ -234,6 +311,8 @@ public static partial class RustPlusService
         lock (Gate)
         {
             Data.CredentialsProtected = null;
+            Data.AuthTokenProtected = null;
+            Data.AuthTokenExpiresUtc = null;
             Data.Servers.Clear();
             Data.Devices.Clear();
             Data.Commands.Clear();
@@ -248,6 +327,12 @@ public static partial class RustPlusService
     {
         if (Secret.Unprotect(Data.CredentialsProtected) is not { } json) return null;
         using var doc = JsonDocument.Parse(json);
+        // Older ScrapTune versions kept only {androidId, securityToken}; that is still enough to listen for pushes.
+        if (!doc.RootElement.TryGetProperty("androidId", out _))
+        {
+            try { return RustPlusApi.Fcm.Registration.CredentialsStore.Deserialize(json); }
+            catch (Exception e) { Log.Error("rust+ credentials", e); return null; }
+        }
         return new Credentials
         {
             Gcm = new Gcm
@@ -263,14 +348,18 @@ public static partial class RustPlusService
     public static async Task StartPushAsync()
     {
         if (_fcm != null || LoadCredentials() is not { } creds) return;
-        var fcm = new RustPlusFcm(creds, Data.PersistentIds.ToList());
+        var fcm = new RustPlusFcm(creds, new HashSet<string>(Data.PersistentIds));
         fcm.Connected += (_, _) => { PushConnected = true; Changed?.Invoke(); };
         fcm.Disconnected += (_, _) => { PushConnected = false; Changed?.Invoke(); };
         fcm.SocketClosed += (_, _) => { PushConnected = false; Changed?.Invoke(); };
         fcm.ErrorOccurred += (_, e) => { LastError = e.Message; Log.Error("rust+ fcm", e); };
         // The library's typed pairing events lose the server name, so the raw message is read here.
-        fcm.OnParing += (_, m) => OnPairing(m);
+        fcm.OnPairing += (_, m) => OnPairing(m);
         fcm.OnAlarmTriggered += (_, a) => OnPushAlarm(a?.Title, a?.Message);
+        fcm.PersistentIdReceived += (_, id) => RememberPersistentId(id);
+        // Whole push message in the log (tokens masked): pairings started arriving without an address in November 2026,
+        // and the typed model above only keeps the fields it knows.
+        fcm.NotificationReceived += (_, raw) => Log.Write("rust+ raw push: " + MaskSecrets(raw));
         _fcm = fcm;
         try
         {
@@ -302,9 +391,15 @@ public static partial class RustPlusService
         }
     }
 
+    /// <summary>Hides player tokens and Steam IDs in a push message before it goes to the log.</summary>
+    static string MaskSecrets(string? raw) =>
+        raw == null ? "" : System.Text.RegularExpressions.Regex.Replace(raw,
+            @"(\\?""(?:playerToken|playerId|token|steamId)\\?""\s*:\s*\\?""?)(-?[0-9A-Za-z_\-]+)", "$1***",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
     static void OnPairing(FcmMessage m)
     {
-        RememberPersistentId(m.PersistantId);
+        RememberPersistentId(m.PersistentId);
         var body = m.Data?.Body;
         if (body == null) return;
         Log.Write($"rust+ pairing: type={body.Type}, address={(string.IsNullOrWhiteSpace(body.Ip) ? "none" : "yes")}, port={body.Port}, entity={body.EntityType}");
@@ -315,34 +410,36 @@ public static partial class RustPlusService
     static void OnServerPaired(Body b, string? title)
     {
         var name = !string.IsNullOrWhiteSpace(b.Name) ? b.Name.Trim() : !string.IsNullOrWhiteSpace(title) ? title.Trim() : "";
-        // No address means Rust+ on the server isn't running (often right after a restart): nothing to connect to,
-        // and a saved empty address would only break a server that was paired fine before.
-        if (string.IsNullOrWhiteSpace(b.Ip) || b.Port <= 0 || !int.TryParse(b.PlayerToken, out var token))
+        // Since the November 2026 Rust+ change pairings carry no address: the app connects through Facepunch by the
+        // server id instead. Without an id or a player token there is nothing to connect with.
+        if (b.Id == Guid.Empty || !int.TryParse(b.PlayerToken, out var token))
         {
-            Journal(Loc.T($"Привязка «{(name.Length > 0 ? name : "сервер")}» пришла без адреса Rust+: на сервере Rust+ сейчас не работает. Повторите привязку позже.", $"The pairing “{(name.Length > 0 ? name : "server")}” arrived without a Rust+ address: Rust+ is not working on that server right now. Pair again later."), true);
+            Journal(Loc.T($"Привязка «{(name.Length > 0 ? name : "сервер")}» пришла неполной (нет номера сервера или токена игрока). Повторите привязку.", $"The pairing “{(name.Length > 0 ? name : "server")}” arrived incomplete (no server id or player token). Pair again."), true);
             return;
         }
         lock (Gate)
         {
-            var existing = Data.Servers.FirstOrDefault(x => x.Id == b.Id) ?? Data.Servers.FirstOrDefault(x => x.Ip == b.Ip && x.Port == b.Port);
+            var existing = Data.Servers.FirstOrDefault(x => x.Id == b.Id)
+                ?? (string.IsNullOrWhiteSpace(b.Ip) ? null : Data.Servers.FirstOrDefault(x => x.Ip == b.Ip && x.Port == b.Port));
             if (existing == null)
             {
                 existing = new PairedServer { Id = b.Id };
                 Data.Servers.Add(existing);
             }
             if (name.Length > 0) existing.Name = name;
-            else if (string.IsNullOrWhiteSpace(existing.Name)) existing.Name = $"{b.Ip}:{b.Port}";
-            existing.Ip = b.Ip;
+            else if (string.IsNullOrWhiteSpace(existing.Name)) existing.Name = string.IsNullOrWhiteSpace(b.Ip) ? Loc.T("Сервер", "Server") : $"{b.Ip}:{b.Port}";
+            existing.Id = b.Id;
+            existing.Ip = b.Ip ?? "";
             existing.Port = b.Port;
             existing.PlayerId = b.PlayerId;
             existing.TokenProtected = Secret.Protect(token.ToString());
             existing.Paired = DateTime.Now;
             // Pairing happens in game, so the server just paired is the one being played on right now.
             Data.ActiveServer = existing.Id;
-            // Entries left by an earlier pairing that came without an address can't be used.
-            Data.Servers.RemoveAll(x => !x.HasAddress);
         }
         Journal(Loc.T($"Сервер привязан: {Data.Servers.FirstOrDefault(x => x.Id == Data.ActiveServer)?.Name}", $"Server paired: {Data.Servers.FirstOrDefault(x => x.Id == Data.ActiveServer)?.Name}"), true);
+        if (!HasAuthToken)
+            Journal(Loc.T("Чтобы подключиться к серверу, войдите в Rust+ через Steam (раздел Rust+ → «Войти через Steam»).", "To connect to the server, sign in to Rust+ through Steam (Rust+ section → “Sign in with Steam”)."), true);
         Disconnect();
         _ = ConnectActiveAsync();
     }
@@ -370,21 +467,32 @@ public static partial class RustPlusService
     {
         var server = Data.Servers.FirstOrDefault(s => s.Id == Data.ActiveServer);
         if (server == null) return;
-        if (!server.HasAddress)
-        {
-            LastError = Loc.T("У сервера нет адреса Rust+ — привяжите его в игре ещё раз.", "The server has no Rust+ address; pair it in game again.");
-            return;
-        }
         if (!int.TryParse(Secret.Unprotect(server.TokenProtected), out var token)) return;
         if (ServerConnected && _clientServer == server.Id) return;
+
+        // Facepunch's companion socket is the way since November 2026; the server's own address is only a fallback
+        // for old pairings when there is no login token.
+        RustPlusConnection connection;
+        if (AuthToken is { } auth && server.Id != Guid.Empty)
+            connection = new CompanionConnection(server.Id, auth, server.PlayerId, token);
+        else if (server.HasAddress)
+            connection = new DirectConnection(server.Ip, server.Port, server.PlayerId, token);
+        else
+        {
+            LastError = Data.AuthTokenProtected != null
+                ? Loc.T("Вход в Rust+ истёк (он действует 14 дней). Нажмите «Войти через Steam» в разделе Rust+.", "The Rust+ sign-in expired (it lasts 14 days). Press “Sign in with Steam” in the Rust+ section.")
+                : Loc.T("Нужен вход в Rust+: нажмите «Войти через Steam» в разделе Rust+.", "Rust+ sign-in needed: press “Sign in with Steam” in the Rust+ section.");
+            Changed?.Invoke();
+            return;
+        }
         Disconnect();
 
-        var client = new RustPlus(server.Ip, server.Port, server.PlayerId, token, false);
+        var client = new RustPlus(connection);
         client.Connected += (_, _) => Changed?.Invoke();
         client.Disconnected += (_, _) => Changed?.Invoke();
         client.ErrorOccurred += (_, e) => { LastError = e.Message; Log.Error("rust+ socket", e); };
-        client.OnSmartSwitchTriggered += (_, e) => OnEntityValue(e.Id, e.IsActive);
-        client.OnStorageMonitorTriggered += (_, e) => OnStorageChanged(e.Id, e.Capacity, e.HasProtection, e.ProtectionExpiry, e.Items);
+        client.OnSmartDeviceTriggered += (_, e) => OnEntityValue((uint)e.Id, e.IsActive);
+        client.OnStorageMonitorTriggered += (_, e) => OnStorageChanged((uint)e.Id, e.Capacity, e.HasProtection, e.ProtectionExpiry, e.Items);
         client.OnTeamChatReceived += (_, m) => _ = OnTeamMessageAsync(m.SteamId, m.Name, m.Message, m.Time);
         _client = client;
         _clientServer = server.Id;

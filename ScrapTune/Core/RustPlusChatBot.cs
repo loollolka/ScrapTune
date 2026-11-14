@@ -208,7 +208,7 @@ public static partial class RustPlusService
                 renamed.Name = parts[1];
                 Save();
                 return (true, L($"«{old}» теперь «{renamed.Name}»", $"\"{old}\" is now \"{renamed.Name}\""));
-            case "events": return (true, EventsReply());
+            case "events": return (true, RemovedChatText());
             case "craft" or "recycle" or "item" or "decay": return (true, await GameDataReplyAsync(verb, arg));
             case "spy" or "spydel" or "spylist" or "enemies" or "spygroupadd" or "spygroupdel" or "spygrouplist" or "find" or "findid" or "cfind" or "cspy":
                 return (true, await SpyReplyAsync(verb, arg));
@@ -302,6 +302,9 @@ public static partial class RustPlusService
             _ => $"{d.Name} [{d.EntityId}]: {(d.IsCupboard ? UpkeepText(d) : L("хранилище", "storage"))}",
         }));
     }
+
+    /// <summary>Chat reply for commands whose data Facepunch removed from Rust+ (6 August 2026).</summary>
+    static string RemovedChatText() => L("Facepunch с 6 августа 2026 не передаёт в Rust+ магазины, карго, вертолёт и вышки", "Since 6 Aug 2026 Facepunch no longer sends shops, cargo, heli or rigs to Rust+");
 
     static string EventsReply()
     {

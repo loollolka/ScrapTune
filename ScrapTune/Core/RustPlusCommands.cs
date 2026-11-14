@@ -139,11 +139,9 @@ public static partial class RustPlusService
         if (ExtraAliases.TryGetValue(verb, out var extra)) verb = extra;
         switch (verb)
         {
-            case "cargo": return MapText(L("карго", "cargo"), Cargo, _cargoGone, L("уплыло", "left"));
-            case "heli": return MapText(L("вертолёт", "heli"), Heli, _heliGone, L("улетел или сбит", "left or shot down"));
-            case "rig": return RigText();
+            case "cargo" or "heli" or "rig": return RemovedChatText();
             case "upkeep": return UpkeepReply();
-            case "shop": return arg.Length == 0 ? L($"что найти? {Data.Prefix}shop калаш", $"find what? {Data.Prefix}shop ak") : ShopReply(arg);
+            case "shop": return RemovedChatText();
         }
         if (FindCommand(verb) is { } command)
             return Allowed(command, authorId) ? await RunCustomAsync(command, arg) : Denied(command);
@@ -330,7 +328,7 @@ public static partial class RustPlusService
 
     // ---- information commands ------------------------------------------------------------------
 
-    static string MapText(string what, Dictionary<uint, MapThing> things, DateTime? gone, string goneWord)
+    static string MapText(string what, Dictionary<ulong, MapThing> things, DateTime? gone, string goneWord)
     {
         var now = DateTime.UtcNow;
         lock (Gate)

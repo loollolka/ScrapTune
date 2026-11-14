@@ -12,9 +12,12 @@
                 <Border Style="{StaticResource CardBox}">
                     <StackPanel>
                         <TextBlock Text="{l:T Ru='Доступ Rust+', En='Rust+ access'}" Style="{StaticResource H2}"/>
-                        <TextBlock x:Name="AccessState" Margin="0,4,0,8"/>
+                        <TextBlock x:Name="AccessState" Margin="0,4,0,4"/>
+                        <TextBlock x:Name="SignInState" Style="{StaticResource SubText}" Margin="0,0,0,8"/>
                         <WrapPanel>
-                            <Button x:Name="ImportButton" Content="{l:T Ru='Импортировать rustplus.config.json', En='Import rustplus.config.json'}" Style="{StaticResource Primary}" Click="OnImport" Margin="0,0,8,8"/>
+                            <Button x:Name="SignInButton" Content="{l:T Ru='Войти через Steam', En='Sign in with Steam'}" Style="{StaticResource Primary}" Click="OnSignIn" Margin="0,0,8,8"
+                                    ToolTip="{l:T Ru='Откроется окно браузера со входом через Steam, как в приложении Rust+. Вход действует 14 дней.', En='A browser window opens with the Steam sign-in, as in the Rust+ app. The sign-in lasts 14 days.'}"/>
+                            <Button x:Name="ImportButton" Content="{l:T Ru='Импортировать rustplus.config.json', En='Import rustplus.config.json'}" Click="OnImport" Margin="0,0,8,8"/>
                             <Button x:Name="ForgetButton" Content="{l:T Ru='Удалить доступ', En='Remove access'}" Click="OnForget" Margin="0,0,0,8"/>
                         </WrapPanel>
                         <StackPanel x:Name="HowToPanel">
@@ -128,8 +131,8 @@
                         <TextBlock Text="{l:T Ru='Торговые автоматы', En='Vending machines'}" Style="{StaticResource H2}"/>
                         <TextBlock x:Name="ShopsState" Style="{StaticResource SubText}" Margin="0,2,0,8"/>
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="{l:T Ru='Найти', En='Find'}" Click="OnShopSearch" Margin="8,0,0,0" IsDefault="False"/>
-                            <TextBox x:Name="ShopQuery" KeyDown="OnShopKey" ToolTip="{l:T Ru='Например: калаш, сера, m249, Assault Rifle', En='For example: ak, sulfur, m249, Assault Rifle'}"/>
+                            <Button x:Name="ShopSearchButton" DockPanel.Dock="Right" Content="{l:T Ru='Найти', En='Find'}" Click="OnShopSearch" Margin="8,0,0,0" IsDefault="False" IsEnabled="False"/>
+                            <TextBox x:Name="ShopQuery" KeyDown="OnShopKey" IsEnabled="False" ToolTip="{l:T Ru='Например: калаш, сера, m249, Assault Rifle', En='For example: ak, sulfur, m249, Assault Rifle'}"/>
                         </DockPanel>
                         <ItemsControl x:Name="ShopResults" Margin="0,12,0,0">
                             <ItemsControl.ItemTemplate>

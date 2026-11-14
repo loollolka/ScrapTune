@@ -73,12 +73,20 @@ public partial class RustPlusView : UserControl, IRefreshable
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(64) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(56) });
             var label = new TextBlock { Text = info.Title, VerticalAlignment = VerticalAlignment.Center };
+            bool removed = RustPlusService.IsRemovedByFacepunch(info.Event);
+            if (removed)
+            {
+                label.Text += Loc.T(" · отключено Facepunch", " · removed by Facepunch");
+                label.Foreground = (System.Windows.Media.Brush)FindResource("Muted");
+                label.ToolTip = RustPlusService.RemovedByFacepunch;
+            }
             var windows = new CheckBox { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0), ToolTip = Loc.T("Уведомление Windows", "Windows notification") };
             var chat = new CheckBox
             {
                 HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0), ToolTip = Loc.T("Сообщение в командный чат игры", "Message to the in-game team chat"),
                 Visibility = info.ChatAllowed ? Visibility.Visible : Visibility.Hidden,
             };
+            if (removed) windows.IsEnabled = chat.IsEnabled = false;
             Grid.SetColumn(windows, 1);
             Grid.SetColumn(chat, 2);
             row.Children.Add(label);
@@ -112,6 +120,17 @@ public partial class RustPlusView : UserControl, IRefreshable
             : Loc.T("Файл импортирован, подключаемся к уведомлениям Rust+…", "File imported, connecting to Rust+ notifications…") + (RustPlusService.LastError is { } e ? Loc.T($" Ошибка: {e}", $" Error: {e}") : "");
         ForgetButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
         HowToPanel.Visibility = has ? Visibility.Collapsed : Visibility.Visible;
+        if (!_signingIn)
+        {
+            var exp = RustPlusService.AuthTokenExpiresUtc;
+            SignInState.Text = RustPlusService.HasAuthToken
+                ? (exp is { } until
+                    ? Loc.T($"Вход в Rust+ действует до {until.ToLocalTime():g}. Потом нажмите «Войти через Steam» ещё раз.", $"The Rust+ sign-in is valid until {until.ToLocalTime():g}. Then press “Sign in with Steam” again.")
+                    : Loc.T("Вход в Rust+ выполнен.", "Signed in to Rust+."))
+                : d.AuthTokenProtected != null
+                    ? Loc.T("Вход в Rust+ истёк (он действует 14 дней): нажмите «Войти через Steam».", "The Rust+ sign-in expired (it lasts 14 days): press “Sign in with Steam”.")
+                    : Loc.T("Для подключения к серверам нужен вход в Rust+ через Steam (так теперь работает и официальное приложение).", "Connecting to servers needs a Rust+ sign-in through Steam (the official app works this way now too).");
+        }
 
         Servers.ItemsSource = d.Servers.ToList();
         var active = d.Servers.FirstOrDefault(s => s.Id == d.ActiveServer);
@@ -119,9 +138,9 @@ public partial class RustPlusView : UserControl, IRefreshable
         ServerState.Text = d.Servers.Count == 0
             ? Loc.T("В игре: ESC → Rust+ → «Привязать сервер». Сервер появится здесь автоматически.", "In game: ESC → Rust+ → “Pair server”. The server appears here automatically.")
             : active == null ? Loc.T("Выберите активный сервер.", "Pick the active server.")
-            : !active.HasAddress ? Loc.T("Привязка этого сервера пришла без адреса: Rust+ на сервере тогда не работал. Привяжите его в игре ещё раз (ESC → Rust+ → «Привязать сервер»). Если адреса снова не будет, Rust+ на сервере выключен, и официальное приложение там тоже не подключится.", "This server's pairing arrived without an address: Rust+ was not working on the server then. Pair it in game again (ESC → Rust+ → “Pair server”). If there is still no address, Rust+ is off on that server, and the official app will not connect there either.")
             : online ? Loc.T($"Подключено к «{active.Name}».", $"Connected to “{active.Name}”.")
-            : Loc.T($"Подключаемся к «{active.Name}»… Если долго не подключается, Rust+ на сервере сейчас недоступен.", $"Connecting to “{active.Name}”… If it takes long, Rust+ on the server is unavailable right now.");
+            : !RustPlusService.HasAuthToken && !active.HasAddress ? Loc.T($"Чтобы подключиться к «{active.Name}», войдите в Rust+ через Steam (кнопка выше).", $"To connect to “{active.Name}”, sign in to Rust+ through Steam (button above).")
+            : Loc.T($"Подключаемся к «{active.Name}»…", $"Connecting to “{active.Name}”…") + (RustPlusService.LastError is { } err ? Loc.T($" Ошибка: {err}", $" Error: {err}") : "");
         MapButton.IsEnabled = online && RustPlusService.Map != null;
         MapButton.ToolTip = MapButton.IsEnabled ? null : Loc.T("Карта появится после подключения к серверу", "The map appears after connecting to a server");
         ToolTipService.SetShowOnDisabled(MapButton, true);
@@ -142,11 +161,8 @@ public partial class RustPlusView : UserControl, IRefreshable
             : rules.Count == 0 ? Loc.T("Например: когда сработает сигнализация — включить турели (!база); ночью включать свет, утром выключать. Действия берутся из «Своих команд».", "For example: when the alarm fires, turn on the turrets (!base); at night turn the lights on, in the morning off. Actions come from “Custom commands”.")
             : Loc.T("Срабатывает, пока ScrapTune запущен и подключён к серверу.", "Works while ScrapTune is running and connected to the server.");
 
-        var shops = RustPlusService.Shops;
-        if (ShopResults.Items.Count == 0)
-            ShopsState.Text = !online ? Loc.T("Появится после подключения к серверу.", "Appears after connecting to a server.")
-                : shops.Count == 0 ? Loc.T("На карте пока нет торговых автоматов игроков.", "There are no player vending machines on the map yet.")
-                : Loc.T($"На карте {shops.Count} автоматов, {shops.Sum(s => s.Orders.Count)} предложений. Ищите по-русски («калаш», «сера») или по-английски.", $"The map has {shops.Count} vending machines with {shops.Sum(s => s.Orders.Count)} offers. Search in English or Russian (“ak”, “sulfur”).");
+        // Facepunch stopped sending vending machines to Rust+ (6 August 2026); search stays off until they bring it back.
+        ShopsState.Text = RustPlusService.RemovedByFacepunch;
 
         var team = RustPlusService.Team.OrderByDescending(t => t.Online).ThenBy(t => t.Name).ToList();
         Team.ItemsSource = team.Select(t => new TeamRow(t, RustPlusService.RoleOf(t.SteamId))).ToList();
@@ -154,9 +170,9 @@ public partial class RustPlusView : UserControl, IRefreshable
         var p = d.Prefix;
         BuiltInHint.Text =
             Loc.T($"Встроенные команды (знак вызова «{p}», ответы на {(d.Lang == "en" ? "английском" : "русском")}{(d.ChatMuted ? ", уведомления в чат выключены через !mute" : "")}):\n", $"Built-in commands (command sign “{p}”, replies in {(d.Lang == "en" ? "English" : "Russian")}{(d.ChatMuted ? ", chat notifications muted with !mute" : "")}):\n") +
-            Loc.T($"{p}help — список, {p}help <команда> — подробнее · {p}pop · {p}time · {p}wipe · {p}seed · {p}events · {p}cargo · {p}heli · {p}rig\n", $"{p}help — list, {p}help <command> — details · {p}pop · {p}time · {p}wipe · {p}seed · {p}events · {p}cargo · {p}heli · {p}rig\n") +
+            Loc.T($"{p}help — список, {p}help <команда> — подробнее · {p}pop · {p}time · {p}wipe · {p}seed\n", $"{p}help — list, {p}help <command> — details · {p}pop · {p}time · {p}wipe · {p}seed\n") +
             Loc.T($"{p}online · {p}alive · {p}prox · {p}afk · {p}steamid · {p}timer 15 печки · {p}devices · {p}on/{p}off/{p}toggle <имя>\n", $"{p}online · {p}alive · {p}prox · {p}afk · {p}steamid · {p}timer 15 heaters · {p}devices · {p}on/{p}off/{p}toggle <name>\n") +
-            Loc.T($"{p}craft · {p}recycle · {p}item · {p}decay <что> · {p}upkeep · {p}shop калаш\n", $"{p}craft · {p}recycle · {p}item · {p}decay <what> · {p}upkeep · {p}shop ak\n") +
+            Loc.T($"{p}craft · {p}recycle · {p}item · {p}decay <что> · {p}upkeep\n", $"{p}craft · {p}recycle · {p}item · {p}decay <what> · {p}upkeep\n") +
             Loc.T($"Слежка: {p}spy <id|ссылка> · {p}spylist · {p}enemies · {p}spydel · {p}spygroupadd/{p}spygroupdel/{p}spygrouplist · {p}find · {p}findid · {p}cfind · {p}cspy\n", $"Tracking: {p}spy <id|link> · {p}spylist · {p}enemies · {p}spydel · {p}spygroupadd/{p}spygroupdel/{p}spygrouplist · {p}find · {p}findid · {p}cfind · {p}cspy\n") +
             Loc.T("Старые русские слова (!онлайн, !время, !вкл…) тоже работают. Всё работает, пока ScrapTune запущен (можно свёрнутым в трей).", "Russian command words (!онлайн, !время, !вкл…) work too. Everything works while ScrapTune is running (it can be minimized to the tray).");
         TeamEmpty.Visibility = team.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -203,6 +219,28 @@ public partial class RustPlusView : UserControl, IRefreshable
             Log.Error("rust+ import", ex);
             Dialogs.Error("Rust+", ex.Message);
         }
+        Refresh();
+    }
+
+    bool _signingIn;
+
+    async void OnSignIn(object sender, RoutedEventArgs e)
+    {
+        _signingIn = true;
+        SignInButton.IsEnabled = false;
+        SignInState.Text = Loc.T("Открываем окно браузера: войдите в Steam и подтвердите вход в Rust+. Окно закроется само.", "Opening a browser window: sign in to Steam and confirm the Rust+ sign-in. The window closes by itself.");
+        try
+        {
+            await RustPlusService.SignInWithSteamAsync();
+            Dialogs.Info("Rust+", Loc.T("Вход в Rust+ выполнен. Если сервер уже привязан, ScrapTune подключится к нему сам. Если нет: в игре ESC → Rust+ → «Привязать сервер».", "Signed in to Rust+. If a server is already paired, ScrapTune connects to it by itself. If not: in game ESC → Rust+ → “Pair server”."));
+        }
+        catch (Exception ex)
+        {
+            Log.Error("rust+ steam sign-in", ex);
+            Dialogs.Error(Loc.T("Вход через Steam", "Steam sign-in"), ex.Message);
+        }
+        _signingIn = false;
+        SignInButton.IsEnabled = true;
         Refresh();
     }
 

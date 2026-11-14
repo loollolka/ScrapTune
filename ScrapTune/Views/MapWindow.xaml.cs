@@ -43,11 +43,18 @@ public partial class MapWindow : Window
     {
         InitializeComponent();
         SourceInitialized += (_, _) => Dialogs.DarkTitleBar(this);
-        foreach (var (title, color) in Kinds)
+        // Only teammates still come through Rust+: Facepunch removed shops and events from it on 6 August 2026.
+        foreach (var (title, color) in Kinds.Take(3))
         {
             Legend.Children.Add(new Ellipse { Width = 9, Height = 9, Fill = new SolidColorBrush(color), Margin = new Thickness(0, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center });
             Legend.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("SubText"), Margin = new Thickness(0, 0, 16, 0), VerticalAlignment = VerticalAlignment.Center });
         }
+        Legend.Children.Add(new TextBlock
+        {
+            Text = Loc.T("Магазины, карго, вертолёт и ящики: Facepunch убрал из Rust+", "Shops, cargo, heli and crates: removed from Rust+ by Facepunch"),
+            Style = (Style)FindResource("SubText"), Foreground = (Brush)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = RustPlusService.RemovedByFacepunch,
+        });
 
         _redraw.Tick += (_, _) => { _redraw.Stop(); Draw(); };
         Action onChange = () => Dispatcher.BeginInvoke(() => { if (!_redraw.IsEnabled) _redraw.Start(); });
