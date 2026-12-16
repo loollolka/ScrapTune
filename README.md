@@ -29,7 +29,7 @@ Windows 10/11 x64. The program asks for administrator rights because Windows twe
 ### What you need to set up yourself
 
 - **Steam Web API key** (Statistics, Tracking, Servers): free at <https://steamcommunity.com/dev/apikey>. Stored encrypted for your Windows user only.
-- **Rust+ access**: run `npx @liamcottle/rustplus.js fcm-register` once (needs Node.js), then import the `rustplus.config.json` it creates. ScrapTune keeps only what it needs, encrypted. Do not share that file.
+- **Rust+ access**: in the Rust+ section press **Sign in with Steam**. No Node.js needed; the sign-in lasts 14 days, then press the button again. ScrapTune keeps the sign-in encrypted for your Windows user only.
 
 All data stays on your PC: `%APPDATA%\ScrapTune` (settings, tracking, Rust+) and `%LOCALAPPDATA%\ScrapTune` (logs, cache).
 
@@ -79,7 +79,7 @@ Windows 10/11 x64. Программа просит права администр
 ### Что настроить самому
 
 - **Ключ Steam Web API** (Статистика, Слежка, Серверы): бесплатно на <https://steamcommunity.com/dev/apikey>. Хранится в зашифрованном виде только для вашей учётной записи Windows.
-- **Доступ Rust+**: один раз выполните `npx @liamcottle/rustplus.js fcm-register` (нужен Node.js) и импортируйте созданный `rustplus.config.json`. Никому не передавайте этот файл.
+- **Доступ Rust+**: в разделе Rust+ нажмите **«Войти через Steam»**. Node.js не нужен; вход действует 14 дней, потом нажмите кнопку ещё раз. Вход хранится в зашифрованном виде только для вашей учётной записи Windows.
 
 Все данные остаются на вашем ПК: `%APPDATA%\ScrapTune` и `%LOCALAPPDATA%\ScrapTune`.
 
