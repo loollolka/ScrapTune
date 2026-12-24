@@ -31,7 +31,7 @@ public sealed class StoredItem
 public sealed class PairedDevice
 {
     public Guid ServerId { get; set; }
-    public uint EntityId { get; set; }
+    public ulong EntityId { get; set; }
     /// <summary>Rust+ entity type: 1 smart switch, 2 smart alarm, 3 storage monitor.</summary>
     public int Type { get; set; }
     public string Name { get; set; } = "";
@@ -98,7 +98,7 @@ public sealed class RustPlusData
     /// <summary>The sign team chat commands start with: one of ! . ? # $</summary>
     public string Prefix { get; set; } = "!";
     /// <summary>Language of the bot's chat replies and chat notifications: ru or en.</summary>
-    public string Lang { get; set; } = "ru";
+    public string Lang { get; set; } = Loc.Code;
     /// <summary>!mute: no automatic notifications in team chat (command replies still come).</summary>
     public bool ChatMuted { get; set; }
     public Dictionary<ulong, BotRole> Roles { get; set; } = new();
@@ -248,9 +248,10 @@ public static partial class RustPlusService
     static void Emit(RustEvent e, string text, string? title = null, bool journal = true, string? english = null)
     {
         var route = RouteOf(e);
-        if (journal) Journal(text, false);
-        if (route.Windows) Tray.Notify(title ?? "Rust+", text);
-        // The journal and Windows stay in Russian; the team chat follows !lang and can be silenced with !mute.
+        // The journal and Windows follow the interface language; the team chat follows !lang and can be silenced with !mute.
+        var local = Loc.En && english != null ? english : text;
+        if (journal) Journal(local, false);
+        if (route.Windows) Tray.Notify(title ?? "Rust+", local);
         if (route.Chat && !Data.ChatMuted && ServerConnected && Events.First(x => x.Event == e).ChatAllowed)
             _ = SendTeamAsync(English && english != null ? english : text);
     }
@@ -447,7 +448,7 @@ public static partial class RustPlusService
     static void OnDevicePaired(Body b)
     {
         if (b.EntityId is not { } rawId) return;
-        var id = unchecked((uint)rawId);
+        var id = rawId; // 64-bit since the game grew past 4294967295 entities
         PairedDevice device;
         lock (Gate)
         {
@@ -491,8 +492,8 @@ public static partial class RustPlusService
         client.Connected += (_, _) => Changed?.Invoke();
         client.Disconnected += (_, _) => Changed?.Invoke();
         client.ErrorOccurred += (_, e) => { LastError = e.Message; Log.Error("rust+ socket", e); };
-        client.OnSmartDeviceTriggered += (_, e) => OnEntityValue((uint)e.Id, e.IsActive);
-        client.OnStorageMonitorTriggered += (_, e) => OnStorageChanged((uint)e.Id, e.Capacity, e.HasProtection, e.ProtectionExpiry, e.Items);
+        client.OnSmartDeviceTriggered += (_, e) => OnEntityValue(e.Id, e.IsActive);
+        client.OnStorageMonitorTriggered += (_, e) => OnStorageChanged(e.Id, e.Capacity, e.HasProtection, e.ProtectionExpiry, e.Items);
         client.OnTeamChatReceived += (_, m) => _ = OnTeamMessageAsync(m.SteamId, m.Name, m.Message, m.Time);
         _client = client;
         _clientServer = server.Id;
@@ -627,7 +628,7 @@ public static partial class RustPlusService
         }
     }
 
-    static void OnEntityValue(uint id, bool active)
+    static void OnEntityValue(ulong id, bool active)
     {
         var d = Data.Devices.FirstOrDefault(x => x.EntityId == id && x.ServerId == _clientServer);
         if (d == null) return;
@@ -637,7 +638,7 @@ public static partial class RustPlusService
         if (d.Type == 2 && active && !wasOn) _ = RunAlarmRulesAsync(d);
     }
 
-    static void OnStorageChanged(uint id, int? capacity, bool? protection, DateTime expiry, IEnumerable<RustPlusApi.Data.Entities.StorageMonitorItemInfo>? items)
+    static void OnStorageChanged(ulong id, int? capacity, bool? protection, DateTime expiry, IEnumerable<RustPlusApi.Data.Entities.StorageMonitorItemInfo>? items)
     {
         var d = Data.Devices.FirstOrDefault(x => x.EntityId == id && x.ServerId == _clientServer);
         if (d == null) return;
@@ -679,16 +680,16 @@ public static partial class RustPlusService
         }
     }
 
-    public static string UpkeepText(PairedDevice d) =>
-        d.StorageReadUtc == null ? "нет данных"
-        : d.ProtectedUntilUtc is { } until && until > DateTime.UtcNow ? $"апкип {FormatDuration(until - DateTime.UtcNow)}"
-        : "апкип закончился";
+    /// <summary>Upkeep of a cupboard in the interface language.</summary>
+    public static string UpkeepText(PairedDevice d) => Upkeep(d, Loc.En);
 
-    static string UpkeepChat(PairedDevice d) =>
-        !English ? UpkeepText(d)
-        : d.StorageReadUtc == null ? "no data"
-        : d.ProtectedUntilUtc is { } until && until > DateTime.UtcNow ? $"upkeep {FormatDuration(until - DateTime.UtcNow, true)}"
-        : "upkeep ran out";
+    /// <summary>The same in the language of the team chat (!lang).</summary>
+    static string UpkeepChat(PairedDevice d) => Upkeep(d, English);
+
+    static string Upkeep(PairedDevice d, bool en) =>
+        d.StorageReadUtc == null ? (en ? "no data" : "нет данных")
+        : d.ProtectedUntilUtc is { } until && until > DateTime.UtcNow ? (en ? "upkeep " : "апкип ") + FormatDuration(until - DateTime.UtcNow, en)
+        : en ? "upkeep ran out" : "апкип закончился";
 
     public static async Task<bool> SetSwitchAsync(PairedDevice d, bool on)
     {

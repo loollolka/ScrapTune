@@ -66,7 +66,7 @@ public static class AutomationEditor
             {
                 ServerId = server,
                 Trigger = night ? AutoTrigger.Night : AutoTrigger.Alarm,
-                AlarmId = night ? 0 : (uint)alarmRadios.First(r => r.IsChecked == true).Tag,
+                AlarmId = night ? 0 : (ulong)alarmRadios.First(r => r.IsChecked == true).Tag,
                 Command = command.Name,
             };
             return null;

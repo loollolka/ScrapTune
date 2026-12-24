@@ -12,7 +12,7 @@ public sealed class CustomCommand
     public Guid ServerId { get; set; }
     public string Name { get; set; } = "";
     public CommandAction Action { get; set; }
-    public List<uint> Devices { get; set; } = new();
+    public List<ulong> Devices { get; set; } = new();
     /// <summary>For <see cref="CommandAction.Timed"/>: how long the devices stay on unless the chat names another time.</summary>
     public int Seconds { get; set; } = 600;
     public string Text { get; set; } = "";
@@ -23,7 +23,7 @@ public sealed class CustomCommand
 public sealed class SwitchTimer
 {
     public Guid ServerId { get; set; }
-    public uint EntityId { get; set; }
+    public ulong EntityId { get; set; }
     public DateTime OffAtUtc { get; set; }
     public string Command { get; set; } = "";
 }

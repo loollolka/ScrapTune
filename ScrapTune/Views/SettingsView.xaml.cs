@@ -15,17 +15,17 @@ public partial class SettingsView : UserControl, IRefreshable
                      Loc.T($"\nДанные: {AppPaths.Roaming}", $"\nData: {AppPaths.Roaming}");
         TrayToggle.IsChecked = Settings.Current.MinimizeToTray;
         NotifyToggle.IsChecked = Settings.Current.WindowsNotifications;
-        (Settings.Current.Language switch { "ru" => LangRu, "en" => LangEn, _ => LangAuto }).IsChecked = true;
+        (Settings.Current.Language switch { "ru" => LangRu, "auto" => LangAuto, _ => LangEn }).IsChecked = true;
         Refresh();
     }
 
     void OnLanguage(object sender, RoutedEventArgs e)
     {
-        var lang = LangRu.IsChecked == true ? "ru" : LangEn.IsChecked == true ? "en" : null;
-        if (lang == Settings.Current.Language) return;
+        var lang = LangRu.IsChecked == true ? "ru" : LangAuto.IsChecked == true ? "auto" : "en";
+        if (lang == (Settings.Current.Language ?? "en")) return;
         Settings.Current.Language = lang;
         Settings.Save();
-        Dialogs.Info("Язык · Language", "Перезапустите ScrapTune, чтобы сменить язык.\nRestart ScrapTune to change the language.");
+        Dialogs.Info("Language · Язык", "Restart ScrapTune to change the language.\nПерезапустите ScrapTune, чтобы сменить язык.");
     }
 
     void OnBackgroundToggle(object sender, RoutedEventArgs e)

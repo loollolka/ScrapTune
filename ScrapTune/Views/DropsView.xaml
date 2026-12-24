@@ -37,7 +37,7 @@
                         <TextBlock Text="{l:T Ru='3. Автосбор', En='3. Auto collect'}" Style="{StaticResource H2}"/>
                         <TextBlock Style="{StaticResource SubText}" Margin="0,2,0,12"
                                    Text="{l:T Ru='Программа сама включает стрим Rust с дропами (без звука, в минимальном качестве), переключается, когда он заканчивается, и забирает готовые награды.', En='The program turns on a Rust stream with drops by itself (muted, at the lowest quality), switches when it ends, and claims finished rewards.'}"/>
-                        <CheckBox x:Name="UseFacepunch" Content="{l:T Ru='Стримеры текущего раунда и любые стримы Rust с дропами', En='Streamers of the current round and any Rust streams with drops'}" Foreground="{StaticResource Text}" Margin="0,0,0,8" Checked="OnModeChanged" Unchecked="OnModeChanged"/>
+                        <CheckBox x:Name="UseFacepunch" Content="{l:T Ru='Любые стримы Rust с дропами', En='Any Rust stream with drops'}" ToolTip="{l:T Ru='Сначала стримеры текущего раунда, потом любые стримы Rust с дропами', En='Streamers of the current round first, then any Rust stream with drops'}" Foreground="{StaticResource Text}" Margin="0,0,0,8" Checked="OnModeChanged" Unchecked="OnModeChanged"/>
                         <TextBlock Text="{l:T Ru='Свои каналы (по одному в строке, смотрятся первыми)', En='Your own channels (one per line, watched first)'}" Style="{StaticResource SubText}"/>
                         <TextBox x:Name="Channels" AcceptsReturn="True" Height="70" Margin="0,4,0,12" VerticalScrollBarVisibility="Auto" LostFocus="OnModeChanged"/>
                         <WrapPanel>

@@ -46,7 +46,7 @@ public static partial class RustPlusService
         new("remove", BotRole.Admin, "Удалить привязанное устройство по entity_id.", "Remove a paired device by entity_id.", "<entity_id>"),
         new("pair", BotRole.Admin, "Подключить новое устройство после Pair в игре.", "Show devices just paired in game."),
         new("rename", BotRole.Admin, "Переименовать устройство по entity_id.", "Rename a device by entity_id.", "<entity_id> <имя>"),
-        new("events", BotRole.Everyone, "Что сейчас на карте: карго, вертолёт, чинук, вышки, обломки.", "What is on the map now: cargo, heli, chinook, rigs, wrecks."),
+        new("events", BotRole.Everyone, "События на карте: Facepunch больше не передаёт их в Rust+.", "Map events: Facepunch no longer sends them to Rust+."),
         new("craft", BotRole.Everyone, "Стоимость и время крафта предмета.", "Craft cost and time of an item.", "<предмет>"),
         new("recycle", BotRole.Everyone, "Что выходит из предмета при переработке.", "What an item gives when recycled.", "<предмет>"),
         new("item", BotRole.Everyone, "Информация о предмете по его названию.", "Information about an item by name.", "<предмет>"),
@@ -223,10 +223,10 @@ public static partial class RustPlusService
         if (BotAliases.TryGetValue(arg, out var mapped)) arg = mapped;
         if (BotCommands.FirstOrDefault(c => c.Name == arg) is { } one)
             return $"{p}{one.Name}{(one.Usage.Length > 0 ? " " + UsageText(one.Usage) : "")} — {(English ? one.En : one.Ru)}";
-        string Names(BotRole role) => string.Join(" ", BotCommands.Where(c => c.Role == role).Select(c => p + c.Name));
+        string Names(BotRole role) => string.Join(" ", BotCommands.Where(c => c.Role == role && c.Name != "events").Select(c => p + c.Name));
         var own = CommandsFor(_clientServer).Select(c => p + c.Name).ToList();
-        return L($"Команды: {Names(BotRole.Everyone)} {p}cargo {p}heli {p}rig {p}upkeep {p}shop; модератор: {Names(BotRole.Moderator)}; админ: {Names(BotRole.Admin)}; владелец: {Names(BotRole.Owner)}",
-                 $"Commands: {Names(BotRole.Everyone)} {p}cargo {p}heli {p}rig {p}upkeep {p}shop; moderator: {Names(BotRole.Moderator)}; admin: {Names(BotRole.Admin)}; owner: {Names(BotRole.Owner)}")
+        return L($"Команды: {Names(BotRole.Everyone)} {p}upkeep; модератор: {Names(BotRole.Moderator)}; админ: {Names(BotRole.Admin)}; владелец: {Names(BotRole.Owner)}",
+                 $"Commands: {Names(BotRole.Everyone)} {p}upkeep; moderator: {Names(BotRole.Moderator)}; admin: {Names(BotRole.Admin)}; owner: {Names(BotRole.Owner)}")
             + (own.Count > 0 ? L("; свои: ", "; custom: ") + string.Join(" ", own) : "")
             + L($". Подробнее: {p}help <команда>", $". Details: {p}help <command>");
     }
@@ -245,7 +245,7 @@ public static partial class RustPlusService
     {
         idOrName = idOrName.Trim();
         var devices = Data.Devices.Where(d => d.ServerId == _clientServer).ToList();
-        return (uint.TryParse(idOrName, out var id) ? devices.FirstOrDefault(d => d.EntityId == id) : null)
+        return (ulong.TryParse(idOrName, out var id) ? devices.FirstOrDefault(d => d.EntityId == id) : null)
             ?? devices.FirstOrDefault(d => d.Name.Equals(idOrName, StringComparison.OrdinalIgnoreCase));
     }
 
@@ -299,7 +299,7 @@ public static partial class RustPlusService
         {
             1 => $"{d.Name} [{d.EntityId}]: {(d.IsOn == true ? L("вкл", "on") : L("выкл", "off"))}",
             2 => $"{d.Name} [{d.EntityId}]: {L("сигнализация", "alarm")}{(d.IsOn == true ? L(", сработала", ", triggered") : "")}",
-            _ => $"{d.Name} [{d.EntityId}]: {(d.IsCupboard ? UpkeepText(d) : L("хранилище", "storage"))}",
+            _ => $"{d.Name} [{d.EntityId}]: {(d.IsCupboard ? UpkeepChat(d) : L("хранилище", "storage"))}",
         }));
     }
 

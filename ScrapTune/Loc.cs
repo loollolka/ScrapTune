@@ -6,8 +6,8 @@ namespace ScrapTune;
 
 /// <summary>
 /// Interface language. Every visible text sits in the code as a pair: Loc.T("русский", "English").
-/// The language is picked once at startup (Settings → Language, or the Windows display language);
-/// changing it takes a restart.
+/// English is the default. The language is picked once at startup (Settings → Language: English, Russian or
+/// the same as in Windows); changing it takes a restart.
 /// Dates and times always follow the Windows regional settings of the person running the program.
 /// </summary>
 public static class Loc
@@ -17,14 +17,14 @@ public static class Loc
     /// <summary>"ru" or "en".</summary>
     public static string Code => En ? "en" : "ru";
 
-    /// <param name="setting">"ru", "en", or null/anything else to follow Windows.</param>
+    /// <param name="setting">"ru", "en", "auto" to follow Windows; null or anything else means English.</param>
     public static void Init(string? setting)
     {
         En = setting switch
         {
-            "en" => true,
             "ru" => false,
-            _ => !IsRussianWindows(),
+            "auto" => !IsRussianWindows(),
+            _ => true,
         };
         // WPF bindings format dates with en-US unless told otherwise; use the user's own regional settings.
         try

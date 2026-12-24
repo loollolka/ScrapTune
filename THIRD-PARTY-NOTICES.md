@@ -8,7 +8,7 @@ ScrapTune is MIT-licensed. It uses these libraries (downloaded from NuGet at bui
 | K4os.Compression.LZ4 | MIT | https://github.com/MiloszKrajewski/K4os.Compression.LZ4 |
 | LibreHardwareMonitorLib | MPL-2.0 | https://github.com/LibreHardwareMonitor/LibreHardwareMonitor |
 | Microsoft.Web.WebView2 | BSD-3-Clause (Microsoft) | https://aka.ms/webview |
-| RustPlusApi, RustPlusApi.Fcm | MIT | https://github.com/HandyS11/RustPlusApi |
+| RustPlusApi, RustPlusApi.Fcm, RustPlusApi.Fcm.Registration | MIT | https://github.com/HandyS11/RustPlusApi |
 | System.Management | MIT | https://dot.net/ |
 
 LibreHardwareMonitorLib is used unmodified; its source code is available at the project link above (MPL-2.0).

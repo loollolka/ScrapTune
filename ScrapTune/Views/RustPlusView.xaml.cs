@@ -53,7 +53,7 @@ public partial class RustPlusView : UserControl, IRefreshable
     {
         InitializeComponent();
         HowTo.Text =
-            Loc.T("Как получить файл доступа (один раз):\n", "How to get the access file (once):\n") +
+            Loc.T("Если вход через Steam не работает, получите файл доступа (один раз):\n", "If the Steam sign-in does not work, get an access file (once):\n") +
             Loc.T("1. Установите Node.js (версия LTS) с официального сайта.\n", "1. Install Node.js (LTS version) from the official website.\n") +
             Loc.T($"2. Откройте «Командную строку» и выполните: {Command}\n", $"2. Open “Command Prompt” and run: {Command}\n") +
             Loc.T("3. Откроется Chrome со страницей Facepunch — войдите через Steam, как в мобильном Rust+.\n", "3. Chrome opens a Facepunch page: sign in with Steam, as in the mobile Rust+ app.\n") +
@@ -115,7 +115,7 @@ public partial class RustPlusView : UserControl, IRefreshable
         _loading = true;
         var d = RustPlusService.Data;
         bool has = RustPlusService.HasCredentials;
-        AccessState.Text = !has ? Loc.T("Не подключено. Импортируйте файл rustplus.config.json.", "Not connected. Import the rustplus.config.json file.")
+        AccessState.Text = !has ? Loc.T("Не подключено. Нажмите «Войти через Steam».", "Not connected. Press “Sign in with Steam”.")
             : RustPlusService.PushConnected ? Loc.T("Подключено: привязка, сигнализации и уведомления Rust+ приходят в ScrapTune.", "Connected: pairing, alarms and Rust+ notifications come to ScrapTune.")
             : Loc.T("Файл импортирован, подключаемся к уведомлениям Rust+…", "File imported, connecting to Rust+ notifications…") + (RustPlusService.LastError is { } e ? Loc.T($" Ошибка: {e}", $" Error: {e}") : "");
         ForgetButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;

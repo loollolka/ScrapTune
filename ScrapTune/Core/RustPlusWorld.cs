@@ -10,7 +10,7 @@ public sealed class AutoRule
 {
     public Guid ServerId { get; set; }
     public AutoTrigger Trigger { get; set; }
-    public uint AlarmId { get; set; }
+    public ulong AlarmId { get; set; }
     public string Command { get; set; } = "";
 }
 
@@ -260,7 +260,8 @@ public static partial class RustPlusService
     static void OnPushAlarm(string? title, string? message)
     {
         title ??= Loc.T("Смарт-сигнализация", "Smart alarm");
-        Emit(RustEvent.Alarm, string.IsNullOrWhiteSpace(message) ? Loc.T($"Сработала «{title}»", $"“{title}” triggered") : $"{title}: {message}", Loc.T($"Тревога: {title}", $"Alarm: {title}"));
+        Emit(RustEvent.Alarm, string.IsNullOrWhiteSpace(message) ? $"Сработала «{title}»" : $"{title}: {message}", Loc.T($"Тревога: {title}", $"Alarm: {title}"),
+            english: string.IsNullOrWhiteSpace(message) ? $"“{title}” triggered" : $"{title}: {message}");
         if (Data.Devices.FirstOrDefault(d => d.ServerId == _clientServer && d.Type == 2 && d.Name.Equals(title, StringComparison.OrdinalIgnoreCase)) is { } alarm)
             _ = RunAlarmRulesAsync(alarm);
     }

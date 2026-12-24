@@ -444,7 +444,7 @@ public partial class StatsView : UserControl
             {
                 var start = x.StartUtc.ToLocalTime();
                 var row = new DockPanel { Margin = new Thickness(0, 4, 8, 4) };
-                var length = new TextBlock { Text = RustPlusService.FormatDuration(TimeSpan.FromMinutes(Math.Max(1, Math.Round(x.Length.TotalMinutes)))), Style = S("SubText") };
+                var length = new TextBlock { Text = RustPlusService.FormatDuration(TimeSpan.FromMinutes(Math.Max(1, Math.Round(x.Length.TotalMinutes))), Loc.En), Style = S("SubText") };
                 DockPanel.SetDock(length, Dock.Right);
                 row.Children.Add(length);
                 row.Children.Add(new TextBlock { Text = Loc.T($"{start:g} — {(x.Closed ? (start + x.Length).ToString("t") : "сейчас")}", $"{start:g} — {(x.Closed ? (start + x.Length).ToString("t") : "now")}") });

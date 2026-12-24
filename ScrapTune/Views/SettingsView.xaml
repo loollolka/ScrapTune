@@ -82,11 +82,11 @@
 
             <Border Style="{StaticResource CardBox}">
                 <StackPanel>
-                    <TextBlock Text="Язык · Language" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <TextBlock Text="Language · Язык" Style="{StaticResource H2}" Margin="0,0,0,8"/>
                     <WrapPanel>
-                        <RadioButton x:Name="LangAuto" GroupName="lang" Style="{StaticResource Segment}" Content="{l:T Ru='Как в Windows', En='Same as Windows'}" Click="OnLanguage" Margin="0,0,8,0"/>
+                        <RadioButton x:Name="LangEn" GroupName="lang" Style="{StaticResource Segment}" Content="English" Click="OnLanguage" Margin="0,0,8,0"/>
                         <RadioButton x:Name="LangRu" GroupName="lang" Style="{StaticResource Segment}" Content="Русский" Click="OnLanguage" Margin="0,0,8,0"/>
-                        <RadioButton x:Name="LangEn" GroupName="lang" Style="{StaticResource Segment}" Content="English" Click="OnLanguage"/>
+                        <RadioButton x:Name="LangAuto" GroupName="lang" Style="{StaticResource Segment}" Content="{l:T Ru='Как в Windows', En='Same as Windows'}" Click="OnLanguage"/>
                     </WrapPanel>
                     <TextBlock x:Name="LangHint" Style="{StaticResource SubText}" Margin="0,8,0,0"
                                Text="{l:T Ru='Язык сменится после перезапуска ScrapTune. Даты и время всегда показываются так, как настроено в Windows.', En='The language changes after ScrapTune restarts. Dates and times always follow your Windows settings.'}"/>

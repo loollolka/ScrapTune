@@ -52,7 +52,7 @@ public partial class App : Application
     void StartUiDemo(string[] args)
     {
         // --lang=ru|en; read from the argument, not from settings, so the user's real settings file stays untouched
-        Loc.Init(args.FirstOrDefault(a => a.StartsWith("--lang="))?["--lang=".Length..] ?? "ru");
+        Loc.Init(args.FirstOrDefault(a => a.StartsWith("--lang="))?["--lang=".Length..]);
         DispatcherUnhandledException += OnUnhandled;
         var live = args.FirstOrDefault(a => a.StartsWith("--live="))?["--live=".Length..];
         if (live != null) UseDataCopy();
@@ -62,15 +62,16 @@ public partial class App : Application
         {
             AppPaths.TestRoot = Path.Combine(Path.GetTempPath(), "st-pages-" + Guid.NewGuid().ToString("N")[..6]);
             RustPlusService.NoPush = true;
+            RustPlusService.SeedDemo();
         }
         MainWindow = new MainWindow();
         MainWindow.Show();
+        var map3d = args.FirstOrDefault(a => a.StartsWith("--map3d="))?["--map3d=".Length..];
         if (pages != null)
         {
-            _ = PageSnapshotsAsync(pages);
+            _ = map3d != null ? Map3DSnapshotAsync(map3d, pages) : PageSnapshotsAsync(pages);
             return;
         }
-        var map3d = args.FirstOrDefault(a => a.StartsWith("--map3d="))?["--map3d=".Length..];
         if (live != null && map3d != null)
         {
             _ = Map3DSnapshotAsync(map3d, live);
@@ -102,7 +103,7 @@ public partial class App : Application
                 (MainWindow as MainWindow)?.Navigate("NavRustPlus");
                 Views.CommandEditor.Edit(RustPlusService.Data.ActiveServer ?? Guid.Empty, null);
             }
-            else Dialogs.Confirm("Убрать из слежки?", "Nickname больше не будет отслеживаться. Журнал событий останется.", "Убрать", danger: true);
+            else Dialogs.Confirm(Loc.T("Убрать из слежки?", "Stop tracking?"), Loc.T("Nickname больше не будет отслеживаться. Журнал событий останется.", "Nickname will no longer be tracked. The event log stays."), Loc.T("Убрать", "Stop tracking"), danger: true);
         }, DispatcherPriority.ApplicationIdle);
     }
 

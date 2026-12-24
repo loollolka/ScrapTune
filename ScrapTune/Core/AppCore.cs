@@ -92,7 +92,7 @@ public sealed class AppSettings
     public bool MinimizeToTray { get; set; } = true;
     public bool TrayHintShown { get; set; }
     public List<string> FavoriteServers { get; set; } = new();
-    /// <summary>Interface language: "ru", "en", or null to follow the Windows display language.</summary>
+    /// <summary>Interface language: "ru", "en", or "auto" to follow the Windows display language. Null means English.</summary>
     public string? Language { get; set; }
 
     [JsonIgnore]

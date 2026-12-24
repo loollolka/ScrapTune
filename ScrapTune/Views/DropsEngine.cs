@@ -237,7 +237,7 @@ public sealed class DropsEngine
             document.querySelectorAll('[role=""progressbar""]').forEach(p => {
                 let el = p, name = '';
                 for (let i = 0; i < 6 && el && !name; i++) { el = el.parentElement; const t = el && el.querySelector('p'); if (t) name = t.innerText; }
-                items.push({ name: name || 'Дроп', percent: Number(p.getAttribute('aria-valuenow') || 0) });
+                items.push({ name: name, percent: Number(p.getAttribute('aria-valuenow') || 0) });
             });
             return { claimed: claimed, items: items };
         })()";
@@ -246,7 +246,7 @@ public sealed class DropsEngine
         var claimed = r.GetProperty("claimed").GetInt32();
         if (claimed > 0) LogLine?.Invoke(Loc.T($"Забрано наград: {claimed}", $"Rewards claimed: {claimed}"));
         Progress?.Invoke(r.GetProperty("items").EnumerateArray()
-            .Select(i => new DropProgress(i.GetProperty("name").GetString() ?? "", i.GetProperty("percent").GetDouble()))
+            .Select(i => new DropProgress(i.GetProperty("name").GetString() is { Length: > 0 } name ? name : Loc.T("Дроп", "Drop"), i.GetProperty("percent").GetDouble()))
             .ToList());
     }
 

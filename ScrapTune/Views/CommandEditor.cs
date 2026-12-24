@@ -80,7 +80,7 @@ public static class CommandEditor
             draft.ServerId = server;
             draft.Name = name.Text.Trim().TrimStart('!');
             draft.Action = Selected();
-            draft.Devices = boxes.Where(b => b.IsChecked == true).Select(b => (uint)b.Tag).ToList();
+            draft.Devices = boxes.Where(b => b.IsChecked == true).Select(b => (ulong)b.Tag).ToList();
             draft.Text = reply.Text.Trim();
             draft.OnlyMe = onlyMe.IsChecked == true;
             var m = minutes.Text.Trim().Replace(',', '.');
